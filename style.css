@@ -1,0 +1,146 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #f5f5f5; /* Fondo temporal para contraste */
+  overflow-x: hidden; /* Evita scroll horizontal no deseado */
+}
+.main-header {
+  width: 100%;
+  max-width: 1728px;
+  
+  /* LÍNEA MODIFICADA: Reducido de 145px a 72px (mitad) */
+  height: 72px; 
+  
+  margin: 0 auto;
+  
+  /* LÍNEA MODIFICADA: Reducido padding horizontal de 50px a 25px */
+  padding: 0 25px; 
+  
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-radius: 0 0 25px 25px;
+  background: linear-gradient(180deg, #4CC3CE -48.97%, #99D9DF 68.07%, #FFFFFF 170.34%);
+}
+/* --- LOGO --- */
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+.logo-img {
+  /* LÍNEA MODIFICADA: Reducido de 80px a 40px para que encaje bien en los 72px del header */
+  max-height: 40px; 
+  width: auto;
+  object-fit: contain;
+}
+/* --- MENÚ PRINCIPAL --- */
+.nav-list {
+  display: flex;
+  
+  /* LÍNEA MODIFICADA: Reducido espaciado entre enlaces de 40px a 20px */
+  gap: 20px; 
+  
+  list-style: none;
+}
+.nav-link {
+  color: #FFF;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  
+  /* LÍNEA MODIFICADA: Reducido de 30px a 15px (mitad) */
+  font-size: 15px; 
+  
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+.nav-link:hover {
+  opacity: 0.8;
+}
+/* --- BOTONES DE ACCIÓN --- */
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+.btn {
+  display: flex;
+  
+  /* LÍNEAS MODIFICADAS: Dimensiones reducidas a la mitad (Ancho: 67px, Alto: 25px) */
+  width: 67px;
+  height: 25px;
+  
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px; /* Reducido proporcionalmente desde 15px */
+  background: rgba(255, 255, 255, 0.00);
+  border: 1px solid transparent;
+  
+  color: #000;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  
+  /* LÍNEA MODIFICADA: Reducido de 22px a 11px (mitad) */
+  font-size: 11px; 
+  
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.btn-import {
+  padding: 6px 8px; /* Ajustado proporcionalmente */
+}
+
+.btn-export {
+  padding: 6px 9px; /* Ajustado proporcionalmente */
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+@media (max-width: 992px) {
+  .main-header {
+    height: auto;
+    padding: 15px 20px;
+    flex-wrap: wrap; /* Permite que los elementos se distribuyan en varias líneas si es necesario */
+    gap: 15px;
+  }
+}
+
+/* Dispositivos móviles (menos de 768px) */
+@media (max-width: 768px) {
+  .main-header {
+    flex-direction: column; /* Apila el Logo, Menú y Botones verticalmente */
+    height: auto;
+    padding: 15px;
+    border-radius: 0 0 15px 15px;
+    gap: 12px;
+  }
+
+  .nav-list {
+    gap: 15px;
+  }
+
+  .nav-link {
+    font-size: 14px; /* Un tamaño legible para pantallas táctiles */
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn {
+    width: 80px;  /* Leve ajuste de ancho para facilitar el clic en móviles */
+    height: 30px;
+    font-size: 12px;
+  }
+}
