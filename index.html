@@ -18,12 +18,11 @@
 <body>
   <!-- logo lado izquierdo del header -->
   <header class="main-header">
-    <a href="#" class="logo-header">
-      <img src="Imagenes/Logo_letras_2.svg" alt="Logo del Proyecto" class="logo-img" style="width: 250px; height: 83px;
-;">
-    </a>
+    <a href="#" class="logo-header" aria-label="Nexo Export, ir al inicio">
+      <img src="Imagenes/Logo_letras_2.svg" alt="Logo del Proyecto" class="logo-img"
+        style="width: 250px; height: 83px;"></a>
     <!-- Menú de Navegación que va al centro -->
-    <nav class="main-nav">
+    <nav class="main-nav" id="menu-principal" aria-label="Principal">
       <ul class="nav-list">
         <li><a href="#Como_funciona" class="nav-link">Como funciona</a></li>
         <li><a href="#Servicios" class="nav-link">Servicios</a></li>
@@ -31,10 +30,14 @@
       </ul>
     </nav>
     <!-- Boton de ingresar para seleccionar el tipo de usuario -->
-    <div class="boton-ingresar">
-      <button type="button" class="btn-ingresar">Ingresar</button>
-    </div>
+    <button type="button" class="btn btn-azul btn-ingresar">Ingresar</button>
+    <button type="button" class="nav-toggle" aria-expanded="false"
+      aria-controls="menu-principal" aria-label="Abrir menú">
+      <span class="nav-toggle-barras"></span>
+    </button>
   </header>
+
+
   <main>
     <section id="Como_funciona" class="hero">
 
@@ -163,7 +166,7 @@
     </section>
   </main>
 
-<!-- pie de paginaaaa-->
+  <!-- pie de paginaaaa-->
   <footer>
     <div class="footer-contenedor">
       <img src="Imagenes/logo_solo.svg" alt="Logotipo Nexo Export" class="footer-img" height="64" width="64">
