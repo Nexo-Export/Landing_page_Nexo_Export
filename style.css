@@ -1,146 +1,612 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-body {
-  font-family: 'Montserrat', sans-serif;
-  background-color: #f5f5f5; /* Fondo temporal para contraste */
-  overflow-x: hidden; /* Evita scroll horizontal no deseado */
-}
 .main-header {
-  width: 100%;
-  max-width: 1728px;
-  
-  /* LÍNEA MODIFICADA: Reducido de 145px a 72px (mitad) */
-  height: 72px; 
-  
-  margin: 0 auto;
-  
-  /* LÍNEA MODIFICADA: Reducido padding horizontal de 50px a 25px */
-  padding: 0 25px; 
-  
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    display: flex;
+    justify-content: space-between;
+    background-color: #FFF;
+    min-height: 130px;
+    padding: 10px;
+    align-items: center;
+    flex-wrap: wrap;
 
-  border-radius: 0 0 25px 25px;
-  background: linear-gradient(180deg, #4CC3CE -48.97%, #99D9DF 68.07%, #FFFFFF 170.34%);
 }
-/* --- LOGO --- */
-.logo-container {
-  display: flex;
-  align-items: center;
+
+nav a {
+    text-decoration: none;
 }
-.logo-img {
-  /* LÍNEA MODIFICADA: Reducido de 80px a 40px para que encaje bien en los 72px del header */
-  max-height: 40px; 
-  width: auto;
-  object-fit: contain;
-}
-/* --- MENÚ PRINCIPAL --- */
+
 .nav-list {
-  display: flex;
-  
-  /* LÍNEA MODIFICADA: Reducido espaciado entre enlaces de 40px a 20px */
-  gap: 20px; 
-  
-  list-style: none;
-}
-.nav-link {
-  color: #FFF;
-  text-align: center;
-  font-family: 'Montserrat', sans-serif;
-  
-  /* LÍNEA MODIFICADA: Reducido de 30px a 15px (mitad) */
-  font-size: 15px; 
-  
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
-  text-decoration: none;
-  transition: opacity 0.3s ease;
-}
-.nav-link:hover {
-  opacity: 0.8;
-}
-/* --- BOTONES DE ACCIÓN --- */
-.header-actions {
-  display: flex;
-  gap: 10px;
-}
-.btn {
-  display: flex;
-  
-  /* LÍNEAS MODIFICADAS: Dimensiones reducidas a la mitad (Ancho: 67px, Alto: 25px) */
-  width: 67px;
-  height: 25px;
-  
-  justify-content: center;
-  align-items: center;
-  border-radius: 8px; /* Reducido proporcionalmente desde 15px */
-  background: rgba(255, 255, 255, 0.00);
-  border: 1px solid transparent;
-  
-  color: #000;
-  text-align: center;
-  font-family: 'Montserrat', sans-serif;
-  
-  /* LÍNEA MODIFICADA: Reducido de 22px a 11px (mitad) */
-  font-size: 11px; 
-  
-  font-style: normal;
-  font-weight: 500;
-  line-height: normal;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-.btn-import {
-  padding: 6px 8px; /* Ajustado proporcionalmente */
+    text-decoration: none;
+    list-style: none;
 }
 
-.btn-export {
-  padding: 6px 9px; /* Ajustado proporcionalmente */
+.logo-header {
+    display: flex;
+}
+
+.logo-img {
+    display: flex;
+    background-color: #FFF;
+}
+
+.nav-list {
+    display: flex;
+    gap: 2rem;
+    text-align: center;
+}
+
+.boton-ingresar {
+    display: flex;
+    max-width: 150px;
+    max-height: 50px;
+    padding: 11px 18px 12px 19px;
+    aspect-ratio: 3/1;
+    border-radius: 50px;
+    background-color: #033B57;
+}
+
+.btn-ingresar {
+    text-align: center;
+    color: #F3F8FA;
+    font-size: 22px;
+    font-style: normal;
+    background-color: #033B57;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-ingresar:hover {
+    background-color: #033B57;
+    transform: translateY(-1px);
+}
+
+.btn-ingresar:active {
+    transform: translateY(0);
+}
+
+
+nav a:hover {
+    color: #033B57;
+}
+
+/* alv no se que me fume para el header, lo arreglo luego xd*/
+
+/* ------ seccion primera del cuerpo */
+
+/* funcion root para agilizar el llamado de colores y las fuentes (es como definir variables) */
+:root {
+    --color-titulo: #0b3c5c;
+    --color-texto: #1f3a4d;
+    --color-primario: #a4262c;
+    --color-primario-hover: #861d22;
+    --color-secundario-bg: #f1f6f9;
+    --color-secundario-hover: #e1ebf1;
+    --color-fondo: #ffffff;
+
+    --fuente: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radio-btn: 999px;
+}
+
+/* contenedor base de la seccion :v*/
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-fondo);
+    font-family: var(--fuente);
+    overflow: hidden;
+    /* Evita que un header fijo tape la sección al navegar con el enlace */
+    scroll-margin-top: 80px;
+}
+
+/* difuminado hacia el blanco (el efecto transparente)*/
+.hero-img {
+    position: relative;
+    aspect-ratio: 16 / 10;
+}
+
+.hero-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% center;
+}
+
+.hero-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 55%, var(--color-fondo) 100%);
+}
+
+/*seccion del contenido inicial xd*/
+.hero-contenido {
+    position: relative;
+    z-index: 1;
+    padding: 0 1.25rem 2.5rem;
+}
+
+.hero-etiqueta {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--color-titulo);
+}
+
+.hero-titulo {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-titulo);
+}
+
+.hero-descripcion {
+    margin: 0 0 2rem;
+    max-width: 34rem;
+    font-size: clamp(0.95rem, 2.5vw, 1.0625rem);
+    line-height: 1.5;
+    color: var(--color-texto);
+}
+
+/* primeros botones de ingreso */
+.hero-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 2rem;
+    border: 0;
+    border-radius: var(--radio-btn);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .btn:hover {
-  background: rgba(255, 255, 255, 0.25);
-}
-@media (max-width: 992px) {
-  .main-header {
-    height: auto;
-    padding: 15px 20px;
-    flex-wrap: wrap; /* Permite que los elementos se distribuyan en varias líneas si es necesario */
-    gap: 15px;
-  }
+    transform: translateY(-1px);
 }
 
-/* Dispositivos móviles (menos de 768px) */
-@media (max-width: 768px) {
-  .main-header {
-    flex-direction: column; /* Apila el Logo, Menú y Botones verticalmente */
-    height: auto;
-    padding: 15px;
-    border-radius: 0 0 15px 15px;
-    gap: 12px;
-  }
+.btn:focus-visible {
+    outline: 3px solid var(--color-titulo);
+    outline-offset: 3px;
+}
 
-  .nav-list {
-    gap: 15px;
-  }
+.btn-exportador {
+    background: var(--color-primario);
+    color: #fff;
+}
 
-  .nav-link {
-    font-size: 14px; /* Un tamaño legible para pantallas táctiles */
-  }
+.btn-exportador:hover {
+    background: var(--color-primario-hover);
+}
 
-  .header-actions {
+.btn-importador {
+    background: var(--color-secundario-bg);
+    color: var(--color-titulo);
+}
+
+.btn-importador:hover {
+    background: var(--color-secundario-hover);
+}
+
+/* referencial tam tablet*/
+@media (min-width: 600px) {
+    .hero-img {
+        aspect-ratio: 16 / 9;
+    }
+
+    .hero-contenido {
+        padding: 1rem 2.5rem 3rem;
+    }
+
+    .hero-acciones {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+/*  Escritorio-> texto a la izquierda, imagen a la derecha */
+@media (min-width: 900px) {
+    .hero {
+        flex-direction: row;
+        align-items: center;
+        min-height: clamp(520px, 57vw, 729px);
+    }
+
+    .hero-img {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 65%;
+        aspect-ratio: auto;
+    }
+
+    .hero-img::after {
+        background: linear-gradient(to right, var(--color-fondo) 0%, rgba(255, 255, 255, 0) 45%);
+    }
+
+    .hero-contenido {
+        width: 55%;
+        padding: 3rem 2rem 3rem max(2rem, 4vw);
+    }
+
+    /* En escritorio el título se ajusta al 55% de ancho, no necesariamente al total (tener en cuenta) */
+    .hero-titulo {
+        font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    }
+}
+
+/*------- Seccion oferta (es la subseccion agregada en el figma ultimo)----- */
+.oferta {
+    max-width: 1600px;
+    margin-inline: auto;
+    padding: 2.5rem 1.25rem;
+    background: var(--color-fondo);
+    font-family: var(--fuente);
+}
+
+.oferta-etiqueta {
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-titulo);
+}
+
+.oferta-titulo {
+    margin: 0 0 1rem;
+    font-size: clamp(1.625rem, 5vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--color-titulo);
+}
+
+.oferta-parrafo {
+    margin: 0 0 2rem;
+    max-width: 44rem;
+    font-size: clamp(1rem, 2.5vw, 1.125rem);
+    line-height: 1.5;
+    color: var(--color-texto-suave);
+}
+
+/* estilo de las 3 tarjetas de info*/
+.oferta-tarjetas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    /* columna referencial para movil */
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    /* quito las viñetas xd */
+}
+
+.tarjeta {
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-linea);
+}
+
+.tarjeta-etiqueta {
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-titulo);
+}
+
+.tarjeta-titulo {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-titulo);
+}
+
+.tarjeta-texto {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-texto-suave);
+}
+
+/*@media referencial para tablet*/
+@media (min-width: 600px) {
+    .oferta {
+        padding: 3rem 2.5rem;
+    }
+}
+
+/* @media para escritorio */
+@media (min-width: 900px) {
+    .oferta {
+        padding: 3.5rem max(2rem, 4vw);
+    }
+
+    .oferta-tarjetas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+    }
+}
+
+/* --------- seccion de los servicios (tanto para exportador como para importador we)*/
+.servicios {
+    /* Padding lateral: mínimo 1.25rem, y en pantallas enormes centra el contenido a 1200px */
+    padding: 2.5rem max(1.25rem, 4vw, (100% - 1200px) / 2);
+    background: var(--color-secundario-bg);
+    font-family: var(--fuente);
+}
+
+.servicios-etiqueta {
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-titulo);
+}
+
+.servicios-titulo {
+    margin: 0 0 1rem;
+    font-size: clamp(1.625rem, 5vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--color-titulo);
+}
+
+.servicios-texto {
+    margin: 0 0 2rem;
+    max-width: 44rem;
+    font-size: clamp(1rem, 2.5vw, 1.125rem);
+    line-height: 1.5;
+    color: var(--color-texto-suave);
+}
+
+/* estilo de los dos contenedores para crear una cuenta */
+.servicios-perfiles {
+    display: grid;
+    /* Tantas columnas como quepan, cada una de mínimo 20rem: sin @media */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem;
+}
+
+.perfil {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* recorta la imagen en las esquinas redondeadas */
+    border-radius: 1rem;
+    background: var(--color-fondo);
+    box-shadow: 0 2px 12px rgba(11, 60, 92, 0.08);
+}
+
+/* cambio en los perfiles en el color del acento*/
+.perfil-exportador {
+    --perfil-color: var(--color-primario);
+}
+
+.perfil-importador {
+    --perfil-color: var(--color-titulo);
+}
+
+.perfil-img {
     width: 100%;
-    justify-content: center;
-  }
+    aspect-ratio: 7 / 3;
+    /* 560 x 240 */
+    object-fit: cover;
+}
 
-  .btn {
-    width: 80px;  /* Leve ajuste de ancho para facilitar el clic en móviles */
-    height: 30px;
-    font-size: 12px;
-  }
+.perfil-cuerpo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    /* ocupa el alto sobrante para alinear los botones */
+    padding: 1.25rem;
+}
+
+.perfil-etiqueta {
+    margin: 0 0 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--perfil-color);
+}
+
+.perfil-titulo {
+    margin: 0 0 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-titulo);
+}
+
+.perfil-texto {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-texto-suave);
+}
+
+.perfil-lista {
+    margin: 1rem 0 1.5rem;
+    padding: 1rem 0 0 1.1rem;
+    border-top: 1px solid var(--color-linea);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-titulo);
+}
+
+/* Botón dentro de la tarjeta */
+.perfil .btn {
+    width: 100%;
+    margin-top: auto;
+    /* empuja botón y enlace al fondo de la tarjeta */
+    border-radius: 0.5rem;
+}
+
+.btn-azul {
+    background: var(--color-titulo);
+    color: #fff;
+}
+
+.btn-azul:hover {
+    background: #082d45;
+}
+
+.perfil-enlace {
+    margin: 1rem 0 0;
+    font-size: 0.8125rem;
+    text-align: center;
+    color: var(--perfil-color);
+}
+
+.perfil-enlace a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.perfil-enlace a:hover,
+.perfil-enlace a:focus-visible {
+    text-decoration: underline;
+}
+
+/* Tablet y escritorio: solo más aire */
+@media (min-width: 600px) {
+    .servicios {
+        padding-block: 3rem;
+    }
+
+    .perfil-cuerpo {
+        padding: 1.5rem;
+    }
+}
+
+@media (min-width: 900px) {
+    .servicios {
+        padding-block: 3.5rem;
+    }
+
+    .servicios-perfiles {
+        gap: 1.75rem;
+    }
+}
+
+/* -----seccion respecto a las preguntas frecuentes con las respuestas desplegables alv*/
+.faq {
+  padding: 2.5rem 1.25rem;
+  background: var(--color-secundario-bg);
+  font-family: var(--fuente);
+}
+
+.faq-titulo {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.625rem, 5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--color-titulo);
+}
+
+/* terjetinhassss */
+.faq-lista {
+  display: grid;
+  gap: 1rem;
+  max-width: 45rem;        /* limita el ancho para que se lea bien */
+  margin-inline: auto;     /* y lo centra */
+}
+
+.faq-item {
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--color-fondo);
+  box-shadow: 0 2px 12px rgba(11, 60, 92, 0.06);
+}
+
+/* las preguntas ->(summary) */
+.faq-pregunta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-titulo);
+  cursor: pointer;
+  list-style: none;                 /* quita el triángulo por defecto */
+}
+
+.faq-pregunta::-webkit-details-marker {
+  display: none;                    /* lo mismo, para Safari */
+}
+
+.faq-pregunta:focus-visible {
+  outline: 3px solid var(--color-titulo);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+/* utilizado entorno de dibujo css para los iconos del más */
+.faq-pregunta::after {
+  content: "";
+  flex-shrink: 0;                   /* evita que el ícono se aplaste */
+  width: 1.25rem;
+  height: 1.25rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,  /* línea horizontal */
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;  /* línea vertical */
+}
+
+/* open */
+.faq-item[open] .faq-pregunta::after {
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+
+/* linea separadora */
+.faq-item[open] .faq-pregunta {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-linea);
+}
+
+/* la respuesta estilos is hereeeee*/
+.faq-respuesta {
+  margin: 0.75rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--color-texto-suave);
+}
+
+/* los @media responsivos de la seccion*/
+@media (min-width: 600px) {
+  .faq { padding: 3rem 2.5rem; }
+  .faq-item { padding: 1.25rem 1.5rem; }
+}
+
+@media (min-width: 900px) {
+  .faq { padding: 3.5rem 2rem; }
+}
+
+
+/* footerrrrr*/
+.footer-contenedor{
+      padding: 2.5rem 1.25rem;
+  background: var(--color-titulo);
+  font-family: var(--fuente);
+
 }
