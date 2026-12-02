@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <!-- cintas de color que se ven a traves del vidrio -->
+  <defs>
+    <filter id="difuso" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="48"/>
+    </filter>
+  </defs>
+  <g filter="url(#difuso)" stroke-linecap="round" opacity="0.6">
+    <path d="M-160 620 C180 240 420 760 760 470 C1020 240 1240 380 1600 190" stroke="#39b5d6" stroke-width="200" opacity="0.75"/>
+    <path d="M-80 170 C140 340 340 130 520 220" stroke="#0e6789" stroke-width="130" opacity="0.4"/>
+    <path d="M820 800 C960 560 1280 780 1580 560" stroke="#7edee7" stroke-width="170" opacity="0.9"/>
+  </g>
+</svg>
