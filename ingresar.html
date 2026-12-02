@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingresar | Nexo Export</title>
+  <link rel="icon" type="image/svg+xml" href="Imagenes/logo_solo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="acceso.css">
+  <script src="cuentas.js" defer></script>
+  <script src="acceso.js" defer></script>
+</head>
+
+<body class="pagina-acceso" data-pagina="ingresar">
+  <main class="acceso">
+    <section class="acceso-formulario">
+      <div class="acceso-barra">
+        <a href="index.html" class="logo-header" aria-label="Nexo Export, ir al inicio">
+          <img src="Imagenes/Logo_letras_main.png" alt="Nexo Export" class="logo-img" width="168" height="56">
+        </a>
+        <a href="index.html" class="btn btn-vidrio btn-volver">
+          <img src="Imagenes/acceso/volver.svg" alt="" width="15" height="15">
+          Inicio
+        </a>
+      </div>
+
+      <div class="acceso-tarjeta">
+        <h1 class="acceso-titulo">Hola de nuevo</h1>
+        <p class="acceso-subtitulo">Ingresa a tu cuenta.</p>
+        <nav class="pestanas" aria-label="Tipo de perfil">
+          <a class="pestana" data-pestana="importador" href="ingresar.html?perfil=importador"><img src="Imagenes/acceso/tab-globo.svg" alt="" width="15" height="15">Importador</a>
+          <a class="pestana" data-pestana="exportador" href="ingresar.html?perfil=exportador"><img src="Imagenes/acceso/tab-hoja.svg" alt="" width="15" height="15">Exportador</a>
+        </nav>
+        <form id="form-ingresar" novalidate>
+          <div class="campo">
+            <label class="campo-etiqueta" for="identificador">Correo o celular</label>
+            <div class="campo-caja">
+              <img src="Imagenes/acceso/correo.svg" alt="" width="18" height="18">
+              <input id="identificador" name="identificador" type="text" autocomplete="username" placeholder="tucorreo@empresa.com" data-validar="identificador" aria-describedby="identificador-ayuda">
+            </div>
+            <p class="campo-ayuda" id="identificador-ayuda" aria-live="polite"></p>
+          </div>
+          <div class="campo" data-vista="normal">
+            <label class="campo-etiqueta" for="clave">Contraseña</label>
+            <div class="campo-caja">
+              <img src="Imagenes/acceso/candado.svg" alt="" width="18" height="18">
+              <input id="clave" name="clave" type="password" autocomplete="current-password" placeholder="••••••••••" data-validar="requerido" aria-describedby="clave-ayuda">
+              <button type="button" class="ver-clave" aria-label="Mostrar contraseña" aria-pressed="false"><img src="Imagenes/acceso/ojo.svg" alt="" width="18" height="18"></button>
+            </div>
+            <p class="campo-ayuda" id="clave-ayuda" aria-live="polite"></p>
+          </div>
+          <div class="fila-opciones" data-vista="normal">
+            <label class="recordar"><input type="checkbox" name="recordar" checked> Recordarme</label>
+            <a class="enlace" data-perfil-href="recuperar.html" href="recuperar.html">¿Olvidaste tu contraseña?</a>
+          </div>
+          <p class="mensaje-error" role="alert"></p>
+          <button type="submit" class="btn btn-principal btn-completo" data-vista="normal">Ingresar <img src="Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></button>
+          <div class="separador" data-vista="normal">o</div>
+          <button type="button" class="btn btn-vidrio btn-completo" data-vista="normal"
+            data-aviso="El ingreso con Google necesita un servidor y credenciales de Google; se activará más adelante.">
+            <img src="Imagenes/acceso/google.svg" alt="" width="20" height="20">
+            Continuar con Google
+          </button>
+          <p class="fila-centrada" data-vista="normal">¿Aún no tienes cuenta?
+            <a class="enlace" data-perfil-href="registro.html" href="registro.html">Crear cuenta</a>
+          </p>
+          <a class="btn btn-principal btn-completo" data-vista="sin-cuenta" data-perfil-href="registro.html" href="registro.html" hidden>
+            <span data-perfil-texto="Crear cuenta de {perfil}">Crear cuenta</span> <img src="Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16">
+          </a>
+          <button type="button" class="btn btn-vidrio btn-completo" id="otro-correo" data-vista="sin-cuenta" hidden>Probar con otro correo</button>
+        </form>
+      </div>
+
+      <div class="acceso-ayuda">
+        <img src="Imagenes/acceso/ayuda.svg" alt="" width="22" height="22">
+        <p><strong>¿Necesitas ayuda para entrar?</strong>Escríbenos y te acompañamos paso a paso.</p>
+        <button type="button" class="enlace" data-aviso="El canal de soporte estará disponible pronto.">Contactar</button>
+      </div>
+    </section>
+
+    <!-- panel derecho, el contenido cambia segun el perfil -->
+    <aside class="acceso-panel">
+      <img src="Imagenes/acceso/isotipo-azul.png" alt="Isotipo de Nexo Export" class="acceso-isotipo" width="500" height="500">
+      <div class="acceso-mensaje vidrio">
+        <h2>Conectando productores con el mundo</h2>
+        <p>Una sola plataforma para quienes producen y quienes importan.</p>
+        <ul>
+          <li><img src="Imagenes/acceso/panel-hoja.svg" alt="" width="17" height="17">Exportadores</li>
+          <li><img src="Imagenes/acceso/panel-globo.svg" alt="" width="17" height="17">Importadores</li>
+          <li><img src="Imagenes/acceso/panel-escudo.svg" alt="" width="17" height="17">Confianza</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div class="aviso vidrio-foto" role="status" aria-live="polite"></div>
+</body>
+
+</html>
