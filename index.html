@@ -1,178 +1,367 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nexo Export</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-  <link rel="icon" type="image/svg+xml" href="Imagenes\logo_solo.svg">
+  <title>Nexo Export | Conectando productores con el mundo</title>
+  <meta name="description"
+    content="Plataforma de comercio exterior que conecta a exportadores peruanos e importadores en un mismo lugar.">
+  <link rel="icon" type="image/svg+xml" href="Imagenes/logo_solo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-  <meta name="viewport " content="width=device-width, initial-scale=1.0">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
-  <!-- logo lado izquierdo del header -->
-  <header class="main-header">
-    <a href="#" class="logo-header" aria-label="Nexo Export, ir al inicio">
-      <img src="Imagenes/Logo_letras_2.svg" alt="Logo del Proyecto" class="logo-img"
-        style="width: 250px; height: 83px;"></a>
-    <!-- Menú de Navegación que va al centro -->
-    <nav class="main-nav" id="menu-principal" aria-label="Principal">
-      <ul class="nav-list">
-        <li><a href="#Como_funciona" class="nav-link">Como funciona</a></li>
-        <li><a href="#Servicios" class="nav-link">Servicios</a></li>
-        <li><a href="#preguntas" class="nav-link">FAQ</a></li>
-      </ul>
-    </nav>
-    <!-- Boton de ingresar para seleccionar el tipo de usuario -->
-    <button type="button" class="btn btn-azul btn-ingresar">Ingresar</button>
-    <button type="button" class="nav-toggle" aria-expanded="false"
-      aria-controls="menu-principal" aria-label="Abrir menú">
+  <!-- header flotante tipo vidrio -->
+  <header class="main-header vidrio-interior">
+    <a href="#inicio" class="logo-header" aria-label="Nexo Export, ir al inicio">
+      <img src="Imagenes/Logo_letras_main.png" alt="Nexo Export" class="logo-img" width="168" height="56">
+    </a>
+
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-principal"
+      aria-label="Abrir menú">
       <span class="nav-toggle-barras"></span>
     </button>
+
+    <!-- menu + botones (en movil se despliegan juntos) -->
+    <div class="main-menu" id="menu-principal">
+      <nav class="main-nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="#como-funciona" class="nav-link">Cómo funciona</a></li>
+          <li><a href="#perfiles" class="nav-link">Perfiles</a></li>
+          <li><a href="#plataforma" class="nav-link">La plataforma</a></li>
+          <li><a href="#preguntas" class="nav-link">Preguntas frecuentes</a></li>
+        </ul>
+      </nav>
+      <div class="header-acciones">
+        <a href="acceso.html" class="btn btn-suave">
+          <img src="Imagenes/iconos/usuario.svg" alt="" width="18" height="18">
+          Ingresar
+        </a>
+        <a href="acceso.html" class="btn btn-azul">Crear cuenta</a>
+      </div>
+    </div>
   </header>
 
 
   <main>
-    <section id="Como_funciona" class="hero">
+    <!-- ------ seccion principal con el carrusel de fondo ------ -->
+    <section id="inicio" class="hero" aria-labelledby="hero-titulo">
 
-      <!-- Imagen de fondo y texto a la izquierda de info de la web jsjdlad -->
-      <div class="hero-img">
-        <img src="Imagenes/Principal_Productor.jpg"
-          alt="Productora sosteniendo una caja llena de arándanos recién cosechados" width="1280" height="729"
-          fetchpriority="high">
+      <div class="hero-visual" aria-roledescription="carrusel" aria-label="Fotos de productores y exportación">
+        <ul class="hero-slides">
+          <li class="hero-slide is-activo" data-titulo="Arándanos frescos" data-texto="Cosecha lista para exportar">
+            <img class="foto-productora" src="Imagenes/Principal_Productor.jpg"
+              alt="Productora sosteniendo una caja llena de arándanos recién cosechados" width="870" height="452"
+              fetchpriority="high">
+          </li>
+          <li class="hero-slide" data-titulo="Mango de exportación" data-texto="Productores que muestran su oferta"
+            aria-hidden="true">
+            <img class="foto-mango" src="Imagenes/landing/exportador-mango.jpg"
+              alt="Productor mostrando mangos recién cosechados" width="1600" height="1067" loading="lazy">
+          </li>
+          <li class="hero-slide" data-titulo="Rumbo al mundo" data-texto="Carga peruana hacia nuevos mercados"
+            aria-hidden="true">
+            <img class="foto-puerto" src="Imagenes/importar_contenedor.jpg"
+              alt="Contenedor con la marca Perú siendo cargado en el puerto" width="1048" height="587" loading="lazy">
+          </li>
+        </ul>
+
+        <div class="hero-controles">
+          <div class="hero-puntos vidrio-foto">
+            <button type="button" class="hero-punto is-activo" aria-label="Ver foto 1" aria-current="true"></button>
+            <button type="button" class="hero-punto" aria-label="Ver foto 2"></button>
+            <button type="button" class="hero-punto" aria-label="Ver foto 3"></button>
+          </div>
+
+          <div class="hero-leyenda vidrio-foto">
+            <div class="hero-leyenda-texto">
+              <p class="hero-leyenda-titulo">Arándanos frescos</p>
+              <p class="hero-leyenda-detalle">Cosecha lista para exportar</p>
+            </div>
+            <button type="button" class="hero-flecha hero-anterior" aria-label="Foto anterior">
+              <img src="Imagenes/iconos/flecha-izq.svg" alt="" width="18" height="18">
+            </button>
+            <button type="button" class="hero-flecha hero-siguiente" aria-label="Foto siguiente">
+              <img src="Imagenes/iconos/flecha-der.svg" alt="" width="18" height="18">
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- texto de la info lado izquierdo -->
       <div class="hero-contenido">
-        <p class="hero-etiqueta">Plataforma de comercio</p>
-        <h1 class="hero-titulo">Conectando productores con el mundo</h1>
+        <p class="hero-etiqueta">Plataforma de comercio exterior</p>
+        <h1 class="hero-titulo" id="hero-titulo">Conectando productores con el mundo</h1>
         <p class="hero-descripcion">
-          Exportadores e importadores en un mismo lugar:
-          cotiza en sencillos pasos, envía tus productos fácilmente,
-          conecta con tus clientes de manera rápida.
+          Exportadores e importadores en un mismo lugar: cotiza en sencillos pasos, envía tus productos
+          fácilmente y conecta con tus clientes de manera rápida.
         </p>
-        <!-- botones de select usuario primera seccion-->
         <div class="hero-acciones">
-          <button type="button" class="btn btn-exportador">Soy Exportador</button>
-          <button type="button" class="btn btn-importador">Soy Importador</button>
+          <a href="ingresar.html?perfil=exportador" class="btn btn-exportador btn-grande">
+            <img src="Imagenes/iconos/hoja.svg" alt="" width="18" height="18">
+            Soy Exportador
+          </a>
+          <a href="ingresar.html?perfil=importador" class="btn btn-azul btn-grande">
+            <img src="Imagenes/iconos/globo.svg" alt="" width="18" height="18">
+            Soy Importador
+          </a>
         </div>
       </div>
     </section>
 
 
-    <section class="oferta" aria-labelledby="oferta-titulo">
-      <!-- subseccion informativa debajo del principal mostrado-->
-      <p class="oferta-etiqueta">Comercio exterior, en un mismo lugar</p>
-      <h2 class="oferta-titulo" id="oferta-titulo">Conecta la oferta con nuevas oportunidades</h2>
-      <p class="oferta-parrafo">Publica tus productos o encuentra proveedores y gestiona solicitudes de cotización
-        desde un mismo lugar.</p>
+    <!-- ------ como funciona (las 3 tarjetas) ------ -->
+    <section id="como-funciona" class="seccion oferta" aria-labelledby="oferta-titulo">
+      <div class="seccion-cabecera">
+        <p class="seccion-etiqueta">Comercio exterior, en un mismo lugar</p>
+        <h2 class="seccion-titulo" id="oferta-titulo">Conecta la oferta con nuevas oportunidades</h2>
+        <p class="seccion-texto">Publica tus productos o encuentra proveedores y gestiona solicitudes de cotización
+          desde un mismo lugar.</p>
+      </div>
 
-      <ul class="oferta-tarjetas">
-
-        <li class="tarjeta">
-          <p class="tarjeta-etiqueta">Productos</p>
-          <h3 class="tarjeta-titulo">Da a conocer tu oferta</h3>
-          <p class="tarjeta-texto">Organiza tu inventario y comparte la informacion de tus productos.</p>
+      <ol class="oferta-tarjetas">
+        <li class="tarjeta vidrio">
+          <div class="tarjeta-foto">
+            <img src="Imagenes/landing/paso-productos.jpg" alt="Cajas de paltas listas en el almacén" width="1000"
+              height="666" loading="lazy">
+            <span class="tarjeta-numero" aria-hidden="true">01</span>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p class="tarjeta-etiqueta">
+              <img src="Imagenes/iconos/paso-caja.svg" alt="" width="18" height="18">
+              Productos
+            </p>
+            <h3 class="tarjeta-titulo">Da a conocer tu oferta</h3>
+            <p class="tarjeta-texto">Organiza tu inventario y comparte la información de tus productos.</p>
+          </div>
         </li>
-        <li class="tarjeta">
-          <p class="tarjeta-etiqueta">Proveedores</p>
-          <h3 class="tarjeta-titulo">Encuentra con quien conectar</h3>
-          <p class="tarjeta-texto">Explora productores y guarda los que te interesan en tus favoritos.</p>
+        <li class="tarjeta vidrio">
+          <div class="tarjeta-foto">
+            <img src="Imagenes/landing/paso-proveedores.jpg" alt="Cosecha de arándanos en el campo" width="1000"
+              height="667" loading="lazy">
+            <span class="tarjeta-numero" aria-hidden="true">02</span>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p class="tarjeta-etiqueta">
+              <img src="Imagenes/iconos/paso-buscar.svg" alt="" width="18" height="18">
+              Proveedores
+            </p>
+            <h3 class="tarjeta-titulo">Encuentra con quién conectar</h3>
+            <p class="tarjeta-texto">Explora productores y guarda los que te interesan en tus favoritos.</p>
+          </div>
         </li>
-        <li class="tarjeta">
-          <p class="tarjeta-etiqueta">Cotizaciones</p>
-          <h3 class="tarjeta-titulo">Inicia una conversación</h3>
-          <p class="tarjeta-texto">Solicita o responde cotizaciones para avanzar con tus contactos.</p>
+        <li class="tarjeta vidrio">
+          <div class="tarjeta-foto">
+            <img src="Imagenes/landing/paso-cotizaciones.jpg" alt="Manos sosteniendo granos de cacao" width="650"
+              height="435" loading="lazy">
+            <span class="tarjeta-numero" aria-hidden="true">03</span>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p class="tarjeta-etiqueta">
+              <img src="Imagenes/iconos/paso-chat.svg" alt="" width="18" height="18">
+              Cotizaciones
+            </p>
+            <h3 class="tarjeta-titulo">Inicia una conversación</h3>
+            <p class="tarjeta-texto">Solicita o responde cotizaciones para avanzar con tus contactos.</p>
+          </div>
         </li>
-      </ul>
+      </ol>
     </section>
 
 
-    <!-- seccion exportadores e importadores-->
-    <section id="Servicios" class="servicios" aria-labelledby="servicios-titulo">
-      <p class="servicios-etiqueta">Dos perfiles, un mismo punto de encuentro</p>
-      <h2 class="servicios-titulo" id="servicios-titulo">Elige cómo quieres participar</h2>
-      <p class="servicios-texto">Conoce las herramientas de cada perfil y crea la cuenta</p>
+    <!-- ------ perfiles: exportador e importador ------ -->
+    <section id="perfiles" class="seccion" aria-labelledby="perfiles-titulo">
+      <div class="seccion-cabecera">
+        <p class="seccion-etiqueta">Dos perfiles, un mismo punto de encuentro</p>
+        <h2 class="seccion-titulo" id="perfiles-titulo">Elige cómo quieres participar</h2>
+        <p class="seccion-texto">Conoce las herramientas de cada perfil y crea la cuenta que se adapta a tu actividad.
+        </p>
+      </div>  
 
-      <div class="servicios-perfiles">
-        <!-- para el perfil de exportador-->
-        <div class="perfil perfil-exportador">
-          <img class="perfil-img" src="Imagenes/expotador-mango.jpg" alt="Exportador de mango del Peru" width="560"
-            height="240" loading="lazy">
-          <div class="perfil-cuerpo">
+      <div class="perfiles">
+        <article class="perfil perfil-exportador">
+          <img class="perfil-img foto-mango" src="Imagenes/landing/exportador-mango.jpg"
+            alt="Exportador de mango del Perú" width="1600" height="1067" loading="lazy">
+          <div class="perfil-panel vidrio-foto">
             <p class="perfil-etiqueta">Si quieres ofrecer tus productos</p>
             <h3 class="perfil-titulo">Exportador</h3>
-            <p class="perfil-texto">Para productores MYPES que quieren dar a conocer su oferta a nuevos compradores
-            </p>
+            <p class="perfil-texto">Para productores MYPEs que quieren dar a conocer su oferta a nuevos compradores.</p>
             <ul class="perfil-lista">
-              <li>Publica y organiza tu inventario</li>
-              <li>Manten tu documentación al día</li>
-              <li>Recibe solicitudes de cotización</li>
+              <li><img src="Imagenes/iconos/caja.svg" alt="" width="19" height="19">Publica y organiza tu inventario</li>
+              <li><img src="Imagenes/iconos/documento.svg" alt="" width="19" height="19">Mantén tu documentación al día
+              </li>
+              <li><img src="Imagenes/iconos/chat.svg" alt="" width="19" height="19">Recibe solicitudes de cotización</li>
             </ul>
-            <button type="button" class="btn btn-exportador">Crear cuenta de exportador</button>
-            <p class="perfil-enlace">¿Ya tienes una cuenta? <a href="#">Ingresar como exportador</a></p>
+            <a href="registro.html?perfil=exportador" class="btn btn-exportador btn-completo">
+              Crear cuenta de exportador
+              <img src="Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16">
+            </a>
+            <a href="ingresar.html?perfil=exportador" class="perfil-enlace">¿Ya tienes cuenta? Ingresar como
+              exportador</a>
           </div>
-        </div>
+        </article>
 
-        <div class="perfil perfil-importador">
-          <img class="perfil-img" src="Imagenes/importar_contenedor.jpg" alt="Importacion en el Peru" width="560"
-            height="240" loading="lazy">
-          <div class="perfil-cuerpo">
+        <article class="perfil perfil-importador">
+          <img class="perfil-img foto-puerto" src="Imagenes/importar_contenedor.jpg"
+            alt="Contenedor de importación con la marca Perú" width="1048" height="587" loading="lazy">
+          <div class="perfil-panel vidrio-foto">
             <p class="perfil-etiqueta">Si buscas proveedores e importar productos</p>
             <h3 class="perfil-titulo">Importador</h3>
-            <p class="perfil-texto">Para compradores y empresas que buscan productos y nuevos contactos comerciales.
-            </p>
+            <p class="perfil-texto">Para compradores y empresas que buscan productos y nuevos contactos comerciales.</p>
             <ul class="perfil-lista">
-              <li>Encuentra productores y productos</li>
-              <li>Guarda a tus proveedores favoritos</li>
-              <li>Solicita cotizaciones directamente</li>
+              <li><img src="Imagenes/iconos/buscar.svg" alt="" width="19" height="19">Encuentra productores y productos
+              </li>
+              <li><img src="Imagenes/iconos/personas.svg" alt="" width="19" height="19">Guarda proveedores en favoritos
+              </li>
+              <li><img src="Imagenes/iconos/chat.svg" alt="" width="19" height="19">Solicita cotizaciones directamente
+              </li>
             </ul>
-            <button type="button" class="btn btn-azul">Crear cuenta de importador</button>
-            <p class="perfil-enlace">¿Ya tienes una cuenta? <a href="#">Ingresar como importador</a></p>
+            <a href="registro.html?perfil=importador" class="btn btn-azul btn-completo">
+              Crear cuenta de importador
+              <img src="Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16">
+            </a>
+            <a href="ingresar.html?perfil=importador" class="perfil-enlace">¿Ya tienes cuenta? Ingresar como
+              importador</a>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
-    <section id="preguntas" class="faq" aria-labelledby="faq-titulo">
-      <h2 class="faq-titulo" id="faq-titulo">Preguntas frecuentes</h2>
+
+    <!-- ------ vistazo a la plataforma ------ -->
+    <section id="plataforma" class="seccion" aria-labelledby="plataforma-titulo">
+      <div class="seccion-cabecera">
+        <p class="seccion-etiqueta">Un vistazo por dentro</p>
+        <h2 class="seccion-titulo" id="plataforma-titulo">Todo tu comercio en un solo panel</h2>
+        <p class="seccion-texto">Envíos, cotizaciones y proveedores a la vista, sin saltar entre correos y hojas de
+          cálculo.</p>
+      </div>
+
+      <div class="ventana">
+        <img class="ventana-vista" src="Imagenes/landing/vista-panel.jpg"
+          alt="Panel del importador con el avance de sus envíos y acciones rápidas" width="1600" height="868"
+          loading="lazy">
+        <ul class="ventana-lista">
+          <li><img src="Imagenes/iconos/barco.svg" alt="" width="18" height="18">Seguimiento de envíos</li>
+          <li><img src="Imagenes/iconos/chat-azul.svg" alt="" width="18" height="18">Cotizaciones en un hilo</li>
+          <li><img src="Imagenes/iconos/escudo.svg" alt="" width="18" height="18">Consorcios auditados</li>
+          <li><img src="Imagenes/iconos/documento-azul.svg" alt="" width="18" height="18">Documentos al día</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ------ preguntas frecuentes desplegables ------ -->
+    <section id="preguntas" class="seccion faq" aria-labelledby="faq-titulo">
+      <div class="faq-intro">
+        <p class="seccion-etiqueta">Resolvemos tus dudas</p>
+        <h2 class="faq-titulo" id="faq-titulo">Preguntas frecuentes</h2>
+        <p class="faq-indicacion">Toca una pregunta para ver la respuesta.</p>
+      </div>
+
+      <div class="faq-ayuda vidrio-celeste">
+        <h3 class="faq-ayuda-titulo">¿Te quedó alguna duda?</h3>
+        <p class="faq-ayuda-texto">Escríbenos y te ayudamos a elegir tu perfil.</p>
+        <a href="#" class="btn btn-azul btn-chico" data-pendiente="Soporte">
+          <img src="Imagenes/iconos/paso-chat.svg" alt="" width="18" height="18" class="icono-claro">
+          Contactar soporte
+        </a>
+      </div>
+
       <div class="faq-lista">
-        <details class="faq-item" name="faq" open>
+        <details class="faq-item vidrio" name="faq" open>
           <summary class="faq-pregunta">¿Qué perfil debo elegir?</summary>
           <p class="faq-respuesta">Elige exportador si ofreces productos; importador si buscas productos y proveedores.
           </p>
         </details>
-        <details class="faq-item" name="faq">
+        <details class="faq-item vidrio" name="faq">
           <summary class="faq-pregunta">¿Ya tengo una cuenta?</summary>
           <p class="faq-respuesta">Utiliza la opción de ingreso de tu perfil para acceder a tu cuenta existente.</p>
         </details>
-        <details class="faq-item" name="faq">
+        <details class="faq-item vidrio" name="faq">
           <summary class="faq-pregunta">¿Qué puedo gestionar como exportador?</summary>
           <p class="faq-respuesta">Puedes registrar tu inventario y mantener actualizada la documentación de tu empresa.
           </p>
         </details>
-        <details class="faq-item" name="faq">
+        <details class="faq-item vidrio" name="faq">
           <summary class="faq-pregunta">¿Cómo funcionan las cotizaciones?</summary>
           <p class="faq-respuesta">El importador envía una solicitud al exportador para iniciar el contacto comercial.
           </p>
         </details>
       </div>
     </section>
+
+
+    <!-- ------ llamado final ------ -->
+    <section class="llamado" aria-labelledby="llamado-titulo">
+      <h2 class="llamado-titulo" id="llamado-titulo">Empieza a conectar con el mundo</h2>
+      <p class="llamado-texto">Elige tu perfil y crea tu cuenta.</p>
+      <div class="llamado-acciones">
+        <a href="registro.html?perfil=exportador" class="btn btn-blanco btn-grande">
+          <img src="Imagenes/iconos/hoja.svg" alt="" width="18" height="18" class="icono-oscuro">
+          Quiero exportar
+        </a>
+        <a href="registro.html?perfil=importador" class="btn btn-blanco btn-grande">
+          <img src="Imagenes/iconos/globo.svg" alt="" width="18" height="18" class="icono-oscuro">
+          Quiero importar
+        </a>
+      </div>
+    </section>
   </main>
 
-  <!-- pie de paginaaaa-->
-  <footer>
-    <div class="footer-contenedor">
-      <img src="Imagenes/logo_solo.svg" alt="Logotipo Nexo Export" class="footer-img" height="64" width="64">
+
+  <!-- pie de pagina -->
+  <footer class="footer">
+    <div class="footer-superior">
+      <div>
+        <p class="footer-titulo">Conectando productores con el mundo</p>
+        <p class="footer-texto">Productos, proveedores y oportunidades de conexión comercial.</p>
+      </div>
+      <img src="Imagenes/logo_solo.svg" alt="Isotipo de Nexo Export" class="footer-img" width="72" height="72"
+        loading="lazy">
     </div>
 
+    <div class="footer-columnas">
+      <div>
+        <h2 class="footer-subtitulo">Ayuda</h2>
+        <ul class="footer-lista">
+          <li><a href="#" data-pendiente="Centro de ayuda">Centro de ayuda</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-subtitulo">Programas</h2>
+        <ul class="footer-lista">
+          <li><a href="#" data-pendiente="Consorcios">Consorcios</a></li>
+          <li><a href="#" data-pendiente="Guías de importación">Guías de importación</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-subtitulo">Socios</h2>
+        <ul class="footer-lista">
+          <li><a href="#perfiles">Exportadores</a></li>
+          <li><a href="#" data-pendiente="Alianzas">Alianzas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-subtitulo">Soporte</h2>
+        <ul class="footer-lista">
+          <li><a href="#" data-pendiente="Contacto">Contacto</a></li>
+          <li><a href="#" data-pendiente="Términos y privacidad">Términos y privacidad</a></li>
+        </ul>
+      </div>
+    </div>
   </footer>
+
+  <!-- aviso para las pantallas que aun no se implementan -->
+  <div class="aviso vidrio-foto" role="status" aria-live="polite"></div>
 </body>
 
 </html>
