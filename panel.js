@@ -27,7 +27,10 @@ function arrancar() {
     cotizaciones: paginaCotizaciones,
     envios: paginaEnvios,
     favoritos: paginaFavoritos,
-    perfil: paginaPerfil
+    perfil: paginaPerfil,
+    mired: paginaMiRed,
+    mensajes: paginaMensajes,
+    consorcio: paginaConsorcio
   })[pagina]?.();
 
   pintarCabecera();
@@ -84,7 +87,11 @@ const ICONOS = {
   camara: ['f', 'M8 4h8l2 3h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2z M12 9.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'],
   salir: ['f', 'M4 3h8v2H6v14h6v2H4z M14 7l6 5-6 5v-4H9v-2h5z'],
   enviar: ['f', 'M22 2L2 10l8 3.5 3.5 8.5z'],
-  ubicacion: ['f', 'M12 2a8 8 0 0 1 8 8c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 8-8z M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z']
+  ubicacion: ['f', 'M12 2a8 8 0 0 1 8 8c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 8-8z M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],
+  telefono: ['f', 'M5 3h4l2 5-2.5 2a12 12 0 0 0 5.5 5.5l2-2.5 5 2v4a2 2 0 0 1-2 2C10.5 21 3 13.5 3 5a2 2 0 0 1 2-2z'],
+  video: ['f', 'M4 6h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z M16.5 10.5L22 7v10l-5.5-3.5z'],
+  play: ['f', 'M7 4l13 8-13 8z'],
+  clip: ['l', 'M20 11l-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7']
 };
 
 // los simbolos van dentro de la pagina para poder usar <use href="#i-...">
@@ -359,7 +366,7 @@ function tarjetaConsorcio(c, { comparar = true } = {}) {
       <p class="tenue">${libres(c) ? `${libres(c)} t libres para nuevos pedidos` : 'Sin capacidad libre por ahora'}</p>
     </div>
     <div class="consorcio-pie">
-      <button type="button" class="btn btn-azul btn-chico" data-aviso="El perfil del consorcio llega con el módulo Consorcios.">Ver perfil</button>
+      <a class="btn btn-azul btn-chico" href="consorcio.html?id=${c.id}">Ver perfil</a>
       ${comparar ? `<label class="casilla">
         <input type="checkbox" data-comparar="${c.id}" ${enComparador ? 'checked' : ''}> Comparar
       </label>` : ''}
@@ -477,7 +484,7 @@ function prepararCotizar() {
     const boton = e.target.closest('[data-cotizar]');
     if (!boton) return;
     e.preventDefault();
-    abrirCotizar({ producto: boton.dataset.producto, nombre: boton.dataset.nombre, nota: boton.dataset.nota });
+    abrirCotizar({ producto: boton.dataset.producto, nombre: boton.dataset.nombre, nota: boton.dataset.nota, volumen: boton.dataset.volumen, puerto: boton.dataset.puerto });
   });
 
   form.addEventListener('input', () => pintarCotizar());
@@ -530,7 +537,7 @@ function leerFormularioCotizar() {
   };
 }
 
-function abrirCotizar({ producto: idProducto, nombre, nota } = {}) {
+function abrirCotizar({ producto: idProducto, nombre, nota, volumen, puerto } = {}) {
   const dialogo = $('#dlg-cotizar');
   const form = $('#form-cotizar');
   const c = form.elements;
@@ -542,6 +549,9 @@ function abrirCotizar({ producto: idProducto, nombre, nota } = {}) {
     c.producto.value = idProducto;
     if (nombre) c.otro.value = nombre;
     if (nota) c.notas.value = nota;
+    if (volumen) c.volumen.value = volumen;
+    const radio = puerto && form.querySelector(`[name="puerto"][value="${CSS.escape(puerto)}"]`);
+    if (radio) radio.checked = true;
   } else if (estado.borrador) {
     const b = estado.borrador;
     c.producto.value = b.producto;
@@ -1099,6 +1109,7 @@ function paginaCotizaciones() {
     const decide = ['propuesta', 'negociacion'].includes(c.estado) && c.precio;
     detalle.innerHTML = `
       <div class="detalle-cabecera"><h2>${esc(c.titulo)}</h2>${chipEstado(NOMBRE_ESTADO[c.estado], TONO_COTIZACION[c.estado])}</div>
+      ${c.consorcio ? `<p class="detalle-enlaces"><a class="enlace" href="consorcio.html?id=${c.consorcio}">Ver perfil del consorcio</a> · <a class="enlace" href="mensajes.html?c=${c.consorcio}">Abrir chat</a></p>` : ''}
       <div class="presupuesto">
         <span>Presupuesto conjunto</span>
         <strong>${c.precio ? soles(c.precio * c.volumen) : 'Por definir'}</strong>
@@ -1493,7 +1504,7 @@ function paginaFavoritos() {
         <label class="casilla casilla-sola"><input type="checkbox" data-comparar="${c.id}" ${estado.comparar.includes(c.id) ? 'checked' : ''}>
           <span class="visualmente-oculto">Comparar ${esc(c.nombre)}</span></label>
         ${avatarConsorcio(c)}
-        <div class="cons-fila-nombre"><h3>${esc(c.nombre)}</h3><p>${c.empresas} empresas</p></div>
+        <div class="cons-fila-nombre"><h3><a href="consorcio.html?id=${c.id}">${esc(c.nombre)}</a></h3><p>${c.empresas} empresas</p></div>
         <div class="cons-fila-capacidad"><p>Capacidad: ${c.comprometido} de ${c.capacidad} t</p>${barra(c.comprometido, c.capacidad)}</div>
         ${c.auditado ? chipEstado('Auditado', 'ok') : chipEstado('En auditoría', 'info')}
         <div class="cons-fila-acciones">
@@ -1674,6 +1685,422 @@ function paginaPerfil() {
 
   pintarResumen();
   if (location.hash) $(location.hash)?.scrollIntoView({ block: 'start' });
+}
+
+
+// =================== MÓDULO CONSORCIOS: piezas comunes ===================
+const enLinea = (contacto) => contacto.estado === 'En línea';
+const contactoPrincipal = (id) => ficha(id).contactos[0];
+
+function avatarContacto(contacto, color = 'celeste', clase = '') {
+  return `<span class="avatar avatar-${color} ${clase}" aria-hidden="true">${esc(/\s/.test(contacto.nombre) ? iniciales(contacto.nombre) : contacto.nombre)}${enLinea(contacto) ? '<span class="punto-linea"></span>' : ''}</span>`;
+}
+
+function fechaReunion(iso) {
+  return new Date(iso).toLocaleString('es-PE', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+}
+
+// vista previa del último mensaje de una conversación
+function resumenMensaje(m) {
+  if (!m) return 'Inicia la conversación';
+  const quien = m.de === 'yo' ? 'Tú: ' : `${m.autor ?? 'Consorcio'}: `;
+  const texto = { propuesta: 'Te envió una propuesta', archivo: m.nombre, voz: 'Nota de voz' }[m.tipo] ?? m.texto;
+  return quien + texto;
+}
+
+// la cotización abierta más reciente con ese consorcio
+const pedidoCon = (id) => estado.cotizaciones.find((c) => c.consorcio === id && c.estado !== 'cerrada');
+
+function descargarEjemplo(nombre, detalle) {
+  const texto = `NEXO EXPORT · Copia de ejemplo\n\nArchivo: ${nombre}\n${detalle}\n\nEste archivo es una demostración; el original lo comparte el consorcio.`;
+  const enlace = document.createElement('a');
+  enlace.href = URL.createObjectURL(new Blob([texto], { type: 'text/plain' }));
+  enlace.download = `${nombre.replace(/\.[a-z]+$/i, '')}.txt`;
+  enlace.click();
+  URL.revokeObjectURL(enlace.href);
+}
+
+// valida un archivo adjunto; devuelve el mensaje de error o ''
+function revisarArchivo(archivo) {
+  if (!archivo) return 'No elegiste ningún archivo.';
+  if (!/\.(pdf|jpe?g|png)$/i.test(archivo.name)) return 'Ese formato no sirve. Sube un PDF, JPG o PNG.';
+  if (archivo.size > 10 * 1024 * 1024) return 'El archivo pesa más de 10 MB.';
+  if (!archivo.size) return 'El archivo está vacío.';
+  return '';
+}
+
+const pesoArchivo = (bytes) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
+
+// reprogramar o agendar una reunión (se usa en Mi red y en el perfil del consorcio)
+function prepararReunion() {
+  const dialogo = $('#dlg-reunion');
+  if (!dialogo) return () => {};
+  const form = $('#form-reunion');
+  const c = form.elements;
+
+  function abrir(idConsorcio) {
+    form.reset();
+    $$('.campo', form).forEach((campo) => marcar($('input, select', campo), ''));
+    c.consorcio.innerHTML = estado.favoritos.consorcios.map((id) => `<option value="${id}">${esc(consorcio(id).nombre)}</option>`).join('')
+      || CONSORCIOS.slice(0, 3).map((x) => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('');
+    c.consorcio.value = idConsorcio ?? estado.reunion?.consorcio ?? c.consorcio.options[0].value;
+    const hoy = new Date();
+    c.fecha.min = hoy.toISOString().slice(0, 10);
+    if (estado.reunion && new Date(estado.reunion.fecha) > hoy) {
+      const actual = new Date(estado.reunion.fecha);
+      c.fecha.value = actual.toLocaleDateString('en-CA');
+      c.hora.value = actual.toTimeString().slice(0, 5);
+    }
+    dialogo.showModal();
+    c.fecha.focus();
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fecha = c.fecha.value && c.hora.value ? new Date(`${c.fecha.value}T${c.hora.value}`) : null;
+    const hora = c.hora.value ? Number(c.hora.value.slice(0, 2)) : null;
+    const ok = revisar([
+      [c.fecha, c.fecha.value ? '' : 'Elige el día de la reunión.'],
+      [c.hora, !c.hora.value ? 'Elige la hora.' : fecha <= new Date() ? 'Elige una fecha y hora que aún no pasen.'
+        : hora < 8 || hora >= 19 ? 'El consorcio atiende de 8:00 a 19:00 (hora de Lima).' : '']
+    ]);
+    if (!ok) return;
+    const cons = consorcio(c.consorcio.value);
+    estado.reunion = { consorcio: cons.id, titulo: c.tema.value.trim() || `Reunión con ${cons.nombre}`, fecha: fecha.toISOString() };
+    conversacion(cons.id).mensajes.push({ de: 'yo', tipo: 'texto', texto: `Propongo reunirnos el ${fechaReunion(fecha)} (hora de Lima).`, hora: horaActual() });
+    cambio();
+    dialogo.close();
+    avisar(`Agendamos la reunión con ${cons.nombre} y le avisamos por el chat.`);
+  });
+
+  return abrir;
+}
+
+
+// =================== MI RED ===================
+function paginaMiRed() {
+  const abrirReunion = prepararReunion();
+
+  refrescar = () => {
+    const red = estado.favoritos.consorcios.map(consorcio);
+    const fichas = red.map((c) => [c, ficha(c.id)]);
+    const compras = fichas.flatMap(([, f]) => f.historial);
+    const aceptadas = estado.cotizaciones.filter((c) => c.estado === 'aceptada' && c.precio);
+    const volumen = compras.reduce((t, h) => t + h.total, 0) + aceptadas.reduce((t, c) => t + c.precio * c.volumen, 0);
+    const cumplimiento = fichas.length ? Math.round(fichas.reduce((t, [, f]) => t + f.cumplimiento, 0) / fichas.length) : 0;
+
+    $('#indicadores').innerHTML = [
+      ['personas', red.length, 'Consorcios en tu red', `${red.reduce((t, c) => t + c.empresas, 0)} empresas en total`],
+      ['caja', compras.length + aceptadas.length, 'Compras este año', `${cotizacionesEnCurso().length} cotizaciones en curso`],
+      ['monedas', soles(volumen), 'Volumen comprado', 'Enero a la fecha'],
+      ['reloj', `${cumplimiento} %`, 'Entregas a tiempo', 'Promedio de tu red']
+    ].map(([ic, valor, titulo, detalle]) => `<div class="indicador vidrio">${icono(ic)}<div><strong>${valor}</strong><span>${titulo}</span><small>${detalle}</small></div></div>`).join('');
+
+    $('#proveedores').innerHTML = fichas.map(([c, f]) => {
+      const ultima = f.historial[0];
+      const contacto = f.contactos[0];
+      const p = PRODUCTOS.find((x) => x.consorcio === c.id);
+      const disponible = p ? `${p.nombre} · ${cantidad(p.disponible, p.unidad)} libres` : f.proximos[0]?.detalle ?? `${libres(c)} t libres`;
+      return `<article class="proveedor vidrio">
+        <img class="proveedor-foto" src="Imagenes/productos/${f.foto}.jpg" alt="" width="170" height="206" loading="lazy">
+        <div class="proveedor-cuerpo">
+          <div class="proveedor-cabecera">
+            ${avatarContacto({ nombre: c.siglas, estado: contacto.estado }, c.color)}
+            <div><h3><a href="consorcio.html?id=${c.id}">${esc(c.nombre)}</a></h3><p>${esc(contacto.nombre)} · ${esc(contacto.cargo)} · ${esc(contacto.estado)}</p></div>
+            <span class="pastilla">${esc(f.etiqueta)}</span>
+          </div>
+          <dl class="proveedor-datos">
+            <div><dt>Última compra</dt><dd>${ultima ? `${ultima.fecha} · ${ultima.cantidad} t` : 'Aún sin compras'}</dd></div>
+            <div><dt>Historial</dt><dd>${f.historial.length} ${f.historial.length === 1 ? 'compra' : 'compras'}</dd></div>
+            <div><dt>Disponibilidad</dt><dd>${esc(disponible)}</dd></div>
+          </dl>
+          <div class="proveedor-cumple"><p><span>Cumplimiento contigo</span><strong>${f.cumplimiento} %</strong></p>${barra(f.cumplimiento, 100, 'barra-ok')}</div>
+          <div class="proveedor-acciones">
+            <a class="btn btn-azul btn-chico" href="mensajes.html?c=${c.id}">${icono('chat')} Enviar mensaje</a>
+            ${ultima
+              ? `<button type="button" class="btn btn-celeste btn-chico" data-cotizar data-producto="${ultima.producto}" data-volumen="${ultima.cantidad}">${icono('deshacer')} Repetir pedido</button>`
+              : `<button type="button" class="btn btn-celeste btn-chico" data-cotizar data-producto="${p?.id ?? 'otro'}">${icono('cotizar')} Pedir cotización</button>`}
+            <a class="enlace" href="consorcio.html?id=${c.id}">Ver perfil ${icono('flecha')}</a>
+          </div>
+        </div>
+      </article>`;
+    }).join('') || `<div class="vacio vidrio"><p>Tu red está vacía. Guarda consorcios desde Explorar para tenerlos aquí.</p>
+      <a class="btn btn-azul btn-chico" href="explorar.html#consorcios">Buscar consorcios</a></div>`;
+
+    // próxima reunión
+    const r = estado.reunion;
+    const vigente = r && new Date(r.fecha) > new Date();
+    $('#reunion').innerHTML = vigente
+      ? `<p class="reunion-etiqueta">Próxima reunión</p><h2>${esc(r.titulo)}</h2>
+        <p class="reunion-fecha">${icono('reloj')} ${esc(fechaReunion(r.fecha))} (hora de Lima)</p>
+        <div class="reunion-acciones"><button type="button" class="btn btn-azul btn-chico" data-aviso="La videollamada se abrirá aquí cuando el servicio esté conectado.">Unirme</button>
+        <button type="button" class="btn btn-blanco btn-chico" data-reunion>Reprogramar</button></div>`
+      : `<p class="reunion-etiqueta">Reuniones</p><h2>${r ? 'Tu última reunión ya pasó' : 'No tienes reuniones agendadas'}</h2>
+        <p class="reunion-fecha">Coordina una revisión de lote o de precios.</p>
+        <div class="reunion-acciones"><button type="button" class="btn btn-azul btn-chico" data-reunion>Agendar reunión</button></div>`;
+
+    $('#contactos').innerHTML = fichas.map(([c, f]) => `<li>
+      ${avatarContacto(f.contactos[0], c.color, 'avatar-chico')}
+      <div><strong>${esc(f.contactos[0].nombre)}</strong><span>${esc(c.nombre)}</span></div>
+      <a class="btn-circulo" href="mensajes.html?c=${c.id}" aria-label="Escribir a ${esc(f.contactos[0].nombre)}">${icono('chat')}</a>
+    </li>`).join('') || '<li class="tenue">Agrega consorcios a tu red para ver sus contactos.</li>';
+
+    // actividad: último mensaje de cada conversación de la red
+    const actividad = red.map((c) => [c, conversacion(c.id).mensajes.filter((m) => m.de !== 'yo').at(-1)]).filter(([, m]) => m);
+    $('#actividad-red').innerHTML = actividad.slice(0, 4).map(([c, m]) => `<li>
+      ${icono({ archivo: 'documento', propuesta: 'monedas', voz: 'mic' }[m.tipo] ?? 'chat')}
+      <div><a href="mensajes.html?c=${c.id}">${esc(resumenMensaje(m).replace(/^[^:]+: /, `${m.autor ?? c.siglas} · `))}</a><span>${esc(c.nombre)} · ${esc(m.hora)}</span></div>
+    </li>`).join('') || '<li class="tenue">Aún no hay actividad.</li>';
+  };
+
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-reunion]')) abrirReunion(); });
+  refrescar();
+}
+
+
+// =================== MENSAJES ===================
+function paginaMensajes() {
+  const layout = $('.msj-layout');
+  let filtro = 'todos';
+  const ids = () => [...new Set([...Object.keys(estado.conversaciones), ...estado.favoritos.consorcios])];
+  let elegido = consorcio(parametros.get('c')) ? parametros.get('c') : ids()[0];
+  if (parametros.get('c')) layout.classList.add('is-hilo');
+
+  function elegir(id) {
+    elegido = id;
+    conversacion(id).sinLeer = 0;
+    history.replaceState(null, '', `mensajes.html?c=${id}`);
+    layout.classList.add('is-hilo');
+    cambio();
+    $('#escribir-texto')?.focus();
+  }
+
+  function enviar(mensaje) {
+    conversacion(elegido).mensajes.push({ de: 'yo', hora: horaActual(), ...mensaje });
+    cambio();
+    const flujo = $('.hilo-mensajes');
+    flujo.scrollTop = flujo.scrollHeight;
+  }
+
+  refrescar = () => {
+    const texto = normal($('#buscar-chat').value.trim());
+    $$('[data-chats]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.chats === filtro)));
+    const lista = ids().filter((id) => {
+      const conv = conversacion(id);
+      return (!texto || normal(consorcio(id).nombre + ' ' + contactoPrincipal(id).nombre).includes(texto))
+        && (filtro !== 'sinleer' || conv.sinLeer)
+        && (filtro !== 'pedidos' || pedidoCon(id));
+    });
+    $('.cuenta-sinleer').textContent = ids().filter((id) => conversacion(id).sinLeer).length;
+
+    $('#chats').innerHTML = lista.map((id) => {
+      const c = consorcio(id);
+      const conv = conversacion(id);
+      const ultimo = conv.mensajes.at(-1);
+      return `<li><button type="button" class="chat ${id === elegido ? 'is-elegido' : ''}" data-chat="${id}" aria-current="${id === elegido}">
+        ${avatarContacto({ nombre: c.siglas, estado: contactoPrincipal(id).estado }, c.color)}
+        <span class="chat-texto"><span class="chat-fila"><strong>${esc(c.nombre)}</strong><small>${esc(ultimo?.hora ?? '')}</small></span>
+        <span class="chat-fila"><span class="chat-previa">${esc(resumenMensaje(ultimo))}</span>${conv.sinLeer ? `<span class="chat-contador" aria-label="${conv.sinLeer} sin leer">${conv.sinLeer}</span>` : ''}</span></span>
+      </button></li>`;
+    }).join('') || '<li class="tenue">No hay conversaciones con ese filtro.</li>';
+
+    pintarHilo();
+    pintarLateral();
+  };
+
+  function pintarHilo() {
+    const c = consorcio(elegido);
+    const contacto = contactoPrincipal(elegido);
+    const conv = conversacion(elegido);
+    $('#hilo-cabecera').innerHTML = `
+      <button type="button" class="btn-circulo hilo-volver" aria-label="Volver a las conversaciones">${icono('volver')}</button>
+      ${avatarContacto({ nombre: c.siglas, estado: contacto.estado }, c.color)}
+      <div><h2>${esc(contacto.nombre)} · ${esc(c.nombre)}</h2><p class="${enLinea(contacto) ? 'en-linea' : ''}">${enLinea(contacto) ? 'En línea ahora' : esc(contacto.estado)}</p></div>
+      <button type="button" class="btn-circulo" data-aviso="Las llamadas se habilitarán cuando el servicio esté conectado." aria-label="Llamar">${icono('telefono')}</button>
+      <button type="button" class="btn-circulo" data-aviso="Las videollamadas se habilitarán cuando el servicio esté conectado." aria-label="Videollamada">${icono('video')}</button>`;
+
+    const flujo = $('.hilo-mensajes');
+    flujo.innerHTML = conv.mensajes.map((m, i) => {
+      let cuerpo = esc(m.texto);
+      if (m.tipo === 'propuesta') {
+        const cot = cotizacion(m.cotizacion);
+        cuerpo = cot ? `<div class="propuesta-chat">
+          <span class="propuesta-etiqueta">Propuesta compartida</span>
+          <strong>${esc(cot.titulo)} · ${cantidad(cot.volumen, cot.unidad ?? 't')}</strong>
+          <span>${soles(cot.precio)} por tonelada · Total ${soles(cot.precio * cot.volumen)}</span>
+          ${chipEstado(NOMBRE_ESTADO[cot.estado], TONO_COTIZACION[cot.estado])}
+          <a class="btn btn-azul btn-chico" href="cotizaciones.html?id=${cot.id}">${['propuesta', 'negociacion'].includes(cot.estado) ? 'Revisar y responder' : 'Ver cotización'} ${icono('flecha')}</a>
+        </div>` : 'Propuesta no disponible';
+      }
+      if (m.tipo === 'archivo') {
+        cuerpo = `<div class="archivo-chat">${icono('documento')}<span><strong>${esc(m.nombre)}</strong><small>${esc(m.detalle)}</small></span>
+          ${m.de === 'yo' ? '' : `<button type="button" class="btn-circulo" data-bajar="${i}" aria-label="Descargar ${esc(m.nombre)}">${icono('descargar')}</button>`}</div>`;
+      }
+      if (m.tipo === 'voz') {
+        cuerpo = `<div class="voz-chat"><button type="button" class="btn-circulo" data-escuchar="${i}" aria-label="Escuchar nota de voz">${icono('play')}</button>
+          <span class="voz-chat-ondas" aria-hidden="true">${'<i></i>'.repeat(18)}</span><small>${esc(m.duracion)}</small></div>
+          <p class="voz-chat-texto">Transcripción: “${esc(m.texto)}”</p>`;
+      }
+      return `<li class="burbuja burbuja-${m.de === 'yo' ? 'yo' : 'ellos'}">${cuerpo}<small class="burbuja-hora">${esc(m.hora)}${m.de === 'yo' && i === conv.mensajes.length - 1 ? ' · Enviado' : ''}</small></li>`;
+    }).join('') || `<li class="hilo-vacio">${icono('chat')}<p>Escribe tu primer mensaje a ${esc(c.nombre)}.</p></li>`;
+    flujo.scrollTop = flujo.scrollHeight;
+  }
+
+  function pintarLateral() {
+    const c = consorcio(elegido);
+    const cot = pedidoCon(elegido);
+    const etapa = cot ? ETAPAS_COTIZACION.indexOf(cot.estado) : -1;
+    $('#pedido-chat').innerHTML = cot
+      ? `<h2>Pedido en conversación</h2><p><strong>${esc(cot.titulo)}</strong> · ${cantidad(cot.volumen, cot.unidad ?? 't')}${cot.precio ? ` · ${soles(cot.precio * cot.volumen)}` : ''}</p>
+        ${barra(etapa + 1, 4)}<p class="chico">Paso ${etapa + 1} de 4: ${NOMBRE_ESTADO[cot.estado].toLowerCase()}</p>
+        <a class="enlace" href="cotizaciones.html?id=${cot.id}">Abrir cotización</a>`
+      : `<h2>Sin pedidos abiertos</h2><p class="chico">Pide una cotización y la seguirás desde aquí.</p>
+        <button type="button" class="btn btn-azul btn-chico" data-cotizar data-producto="${PRODUCTOS.find((p) => p.consorcio === elegido)?.id ?? 'otro'}">Pedir cotización</button>`;
+
+    $('#pendientes-chat').innerHTML = cot?.requisitos.length
+      ? cot.requisitos.map((r) => `<li>${icono(r.listo ? 'escudo' : 'reloj', r.listo ? 'ok' : 'espera')}<span>${esc(r.nombre)}</span></li>`).join('')
+      : '<li class="tenue">Nada pendiente.</li>';
+
+    const archivos = conversacion(elegido).mensajes.map((m, i) => [m, i]).filter(([m]) => m.tipo === 'archivo');
+    $('#archivos-chat').innerHTML = archivos.length
+      ? archivos.map(([m, i]) => `<li>${icono('documento')}<span>${esc(m.nombre)}</span>${m.de === 'yo' ? '<small>Enviado</small>' : `<button type="button" class="btn-circulo" data-bajar="${i}" aria-label="Descargar ${esc(m.nombre)}">${icono('descargar')}</button>`}</li>`).join('')
+      : '<li class="tenue">Aún no hay archivos.</li>';
+    $('#perfil-chat').href = `consorcio.html?id=${c.id}`;
+  }
+
+  // escribir y enviar
+  $('#form-escribir').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = $('#escribir-texto');
+    const texto = input.value.trim();
+    if (!texto) return input.focus();
+    input.value = '';
+    enviar({ tipo: 'texto', texto });
+  });
+
+  $('#adjuntar').addEventListener('change', (e) => {
+    const archivo = e.target.files[0];
+    e.target.value = '';
+    const error = revisarArchivo(archivo);
+    if (error) return avisar(error);
+    enviar({ tipo: 'archivo', nombre: archivo.name, detalle: pesoArchivo(archivo.size) });
+    avisar(`Enviamos ${archivo.name}.`);
+  });
+
+  prepararVoz($('#dictar'), (texto) => {
+    if (texto) $('#escribir-texto').value = texto;
+    $('#escribir-texto').focus();
+  }, (fase) => $('#dictar').classList.toggle('is-escuchando', fase === 'escuchando'));
+
+  document.addEventListener('click', (e) => {
+    const chat = e.target.closest('[data-chat]');
+    const rapida = e.target.closest('[data-rapida]');
+    const bajar = e.target.closest('[data-bajar]');
+    const escuchar = e.target.closest('[data-escuchar]');
+    const chats = e.target.closest('[data-chats]');
+    if (chat) elegir(chat.dataset.chat);
+    if (rapida) enviar({ tipo: 'texto', texto: rapida.dataset.rapida });
+    if (chats) { filtro = chats.dataset.chats; refrescar(); }
+    if (e.target.closest('.hilo-volver')) layout.classList.remove('is-hilo');
+    if (bajar) {
+      const m = conversacion(elegido).mensajes[Number(bajar.dataset.bajar)];
+      descargarEjemplo(m.nombre, `${consorcio(elegido).nombre} · ${m.detalle}`);
+    }
+    // la nota de voz se lee en voz alta con la transcripción
+    if (escuchar) {
+      const m = conversacion(elegido).mensajes[Number(escuchar.dataset.escuchar)];
+      if (!window.speechSynthesis) return avisar(`Transcripción: “${m.texto}”`);
+      speechSynthesis.cancel();
+      const voz = new SpeechSynthesisUtterance(m.texto);
+      voz.lang = 'es-PE';
+      speechSynthesis.speak(voz);
+    }
+  });
+
+  $('#buscar-chat').addEventListener('input', refrescar);
+  if (elegido) conversacion(elegido).sinLeer = 0;
+  guardarEstado(false);
+  refrescar();
+}
+
+
+// =================== PERFIL DEL CONSORCIO ===================
+function paginaConsorcio() {
+  const pedido = parametros.get('id');
+  const id = consorcio(pedido) ? pedido : consorcio(estado.ultimoConsorcio) ? estado.ultimoConsorcio : (estado.favoritos.consorcios[0] ?? 'mango-peru');
+  const c = consorcio(id);
+  const f = ficha(id);
+  estado.ultimoConsorcio = id;
+  guardarEstado(false);
+  document.title = `${c.nombre} | Nexo Export`;
+  $('.ruta li:last-child').textContent = c.nombre;
+  history.replaceState(null, '', `consorcio.html?id=${id}`);
+
+  const productos = PRODUCTOS.filter((p) => p.consorcio === id);
+
+  refrescar = () => {
+    const guardado = esFavorito('consorcios', id);
+    $('#portada').style.backgroundImage = `linear-gradient(105deg, rgba(3, 43, 61, 0.9), rgba(3, 43, 61, 0.25) 75%), url('Imagenes/productos/${f.foto}.jpg')`;
+    $('#portada').innerHTML = `
+      <div class="portada-identidad">
+        ${avatarContacto({ nombre: c.siglas, estado: f.contactos[0].estado }, c.color, 'avatar-grande')}
+        <div>
+          <h1>${esc(c.nombre)}</h1>
+          <p>${icono('ubicacion')} ${esc(c.region)}, Perú · ${c.empresas} empresas asociadas</p>
+          <p class="portada-chips">${c.auditado ? '<span class="pastilla">Auditado</span>' : '<span class="pastilla">En auditoría</span>'}<span class="pastilla">${esc(f.etiqueta)}</span></p>
+        </div>
+      </div>
+      <div class="portada-acciones">
+        <a class="btn btn-blanco" href="mensajes.html?c=${id}">${icono('chat')} Mensaje</a>
+        <button type="button" class="btn btn-celeste" data-cotizar data-producto="${productos[0]?.id ?? 'otro'}" ${productos[0] ? '' : `data-nota="${esc(`Quiero cotizar con ${c.nombre}.`)}"`}>${icono('mas')} Pedir cotización</button>
+        <button type="button" class="btn-circulo btn-guardar-portada" data-favorito="consorcios" data-id="${id}" aria-pressed="${guardado}" aria-label="${guardado ? 'Quitar de' : 'Guardar en'} favoritos: ${esc(c.nombre)}">${icono('guardarLinea', 'si-vacio')}${icono('guardar', 'si-lleno')}</button>
+      </div>`;
+
+    $('#cifras').innerHTML = [[f.historial.length, f.historial.length === 1 ? 'compra contigo' : 'compras contigo'], [`${f.cumplimiento} %`, 'cumplimiento'], [`${c.capacidad} t`, 'capacidad por campaña'], [`${libres(c)} t`, 'disponibles ahora']]
+      .map(([v, t]) => `<div class="cifra vidrio"><strong>${v}</strong><span>${t}</span></div>`).join('');
+
+    $('#disponibilidad').innerHTML = productos.map((p) => `<li>
+        <img src="${fotoProducto(p)}" alt="" width="84" height="72">
+        <div class="disp-texto"><strong>${esc(p.nombre)}</strong><small>${cantidad(p.disponible, p.unidad)} libres de ${c.capacidad} t</small>${barra(c.comprometido, c.capacidad)}</div>
+        <span class="disp-precio">${esc(precioUnidad(p))}</span>
+        <button type="button" class="btn btn-azul btn-chico" data-cotizar data-producto="${p.id}">Cotizar</button>
+      </li>`).join('') + f.proximos.map((x) => {
+        const activo = estado.alertas.includes(x.id);
+        return `<li>
+        <img src="Imagenes/productos/${f.foto}.jpg" alt="" width="84" height="72">
+        <div class="disp-texto"><strong>${esc(x.nombre)}</strong><small>${esc(x.detalle)}</small></div>
+        <span class="disp-precio">Por definir</span>
+        <button type="button" class="btn ${activo ? 'btn-celeste' : 'btn-azul'} btn-chico" data-alerta="${x.id}" aria-pressed="${activo}">${activo ? `${icono('check')} Te avisaremos` : 'Avisarme'}</button>
+      </li>`;
+      }).join('') || '<li class="tenue">Este consorcio aún no publica productos.</li>';
+
+    $('#historial-compras').innerHTML = f.historial.length ? `<table class="tabla-historial">
+        <thead><tr><th scope="col">Fecha</th><th scope="col">Producto</th><th scope="col">Cantidad</th><th scope="col">Total</th><th scope="col">Estado</th><th scope="col"><span class="visualmente-oculto">Acción</span></th></tr></thead>
+        <tbody>${f.historial.map((h) => `<tr>
+          <td>${h.fecha}</td><td>${esc(producto(h.producto).nombre)}</td><td>${h.cantidad} t</td><td>${soles(h.total)}</td><td>${chipEstado('Entregado', 'ok')}</td>
+          <td><button type="button" class="enlace" data-cotizar data-producto="${h.producto}" data-volumen="${h.cantidad}">${icono('deshacer')} Repetir</button></td></tr>`).join('')}</tbody>
+      </table>` : '<p class="tenue">Aún no compras a este consorcio. Tu primera cotización aparecerá aquí.</p>';
+
+    $('#certificaciones').innerHTML = f.certificados.map(([n, v, ok]) => `<li>${icono('escudo', ok ? 'ok' : 'espera')}<div><strong>${esc(n)}</strong><span>${esc(v)}</span></div></li>`).join('');
+    $('#equipo').innerHTML = f.contactos.map((k) => `<li>
+      ${avatarContacto(k, 'blanco', 'avatar-chico')}
+      <div><strong>${esc(k.nombre)}</strong><span>${esc(k.cargo)}</span></div>
+      <a class="btn-circulo" href="mensajes.html?c=${id}" aria-label="Escribir a ${esc(k.nombre)}">${icono('chat')}</a>
+    </li>`).join('');
+  };
+
+  document.addEventListener('click', (e) => {
+    const alerta = e.target.closest('[data-alerta]');
+    if (!alerta) return;
+    const nombre = f.proximos.find((x) => x.id === alerta.dataset.alerta).nombre;
+    const i = estado.alertas.indexOf(alerta.dataset.alerta);
+    if (i === -1) estado.alertas.push(alerta.dataset.alerta);
+    else estado.alertas.splice(i, 1);
+    cambio();
+    avisar(i === -1 ? `Te avisaremos cuando ${nombre} esté disponible.` : `Ya no te avisaremos de ${nombre}.`);
+  });
+
+  refrescar();
 }
 
 

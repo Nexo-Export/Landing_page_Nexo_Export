@@ -171,9 +171,96 @@ let claveEstado = '';
 function cargarEstado(cuenta) {
   claveEstado = `nexo.importador.${cuenta.id}`;
   const guardado = leer(localStorage, claveEstado, null);
-  estado = guardado?.version === 1 ? guardado : estadoInicial();
+  estado = guardado?.version >= 1 ? guardado : estadoInicial();
+  if (estado.version < 2) agregarModuloConsorcios(estado);
   guardarEstado(false);
 }
+
+// la version 2 suma lo del modulo Consorcios sin borrar lo que el usuario ya hizo
+function agregarModuloConsorcios(datos) {
+  const manana = new Date(Date.now() + 86400000);
+  manana.setHours(10, 0, 0, 0);
+  datos.version = 2;
+  datos.alertas = datos.alertas ?? [];
+  datos.reunion = { consorcio: 'mango-peru', titulo: 'Revisión de lote con Mango Perú', fecha: manana.toISOString() };
+  if (!datos.cotizaciones.some((c) => c.id === 'c-mango')) {
+    datos.cotizaciones.push({
+      id: 'c-mango', producto: 'mango-kent', titulo: 'Mango Kent', foto: 'mango', consorcio: 'mango-peru',
+      volumen: 4, precio: 1800, puerto: 'Róterdam, NL', estado: 'propuesta', cosecha: 90, socios: 6, sinLeer: 0,
+      requisitos: [{ nombre: 'Certificado SENASA', listo: true }, { nombre: 'Ficha técnica del lote', listo: false }],
+      mensajes: [{ de: 'consorcio', texto: 'Te compartimos la propuesta por el chat.', hora: '10:18' }]
+    });
+  }
+  datos.conversaciones = {
+    'mango-peru': {
+      sinLeer: 2,
+      mensajes: [
+        { de: 'consorcio', autor: 'Rosa', tipo: 'texto', texto: 'Hola, ya tenemos 4 toneladas libres de Mango Kent para diciembre.', hora: '10:12' },
+        { de: 'yo', tipo: 'texto', texto: 'Perfecto, Rosa. ¿Me compartes precio y certificado?', hora: '10:15' },
+        { de: 'consorcio', autor: 'Rosa', tipo: 'propuesta', cotizacion: 'c-mango', hora: '10:18' },
+        { de: 'consorcio', autor: 'Rosa', tipo: 'archivo', nombre: 'certificado_SENASA.pdf', detalle: 'Vigente · 320 KB', hora: '10:20' },
+        { de: 'consorcio', autor: 'Rosa', tipo: 'voz', duracion: '0:18', texto: 'El embarque puede salir la segunda semana.', hora: '10:21' }
+      ]
+    },
+    'cacao-andino': {
+      sinLeer: 1,
+      mensajes: [
+        { de: 'yo', tipo: 'texto', texto: '¿Cómo va la cosecha para enero?', hora: 'Ayer' },
+        { de: 'consorcio', autor: 'Luis', tipo: 'texto', texto: 'La cosecha va según el plan, te aviso apenas tengamos volumen libre.', hora: 'Ayer' }
+      ]
+    },
+    'maca-junin': {
+      sinLeer: 0,
+      mensajes: [
+        { de: 'consorcio', autor: 'Elena', tipo: 'texto', texto: 'Tu pedido de maca ya salió del almacén.', hora: '24 Nov' },
+        { de: 'yo', tipo: 'texto', texto: 'Gracias, quedo atento.', hora: '24 Nov' }
+      ]
+    }
+  };
+}
+
+// ------ fichas de los consorcios (contactos, historial y certificados de ejemplo) ------
+const FICHAS = {
+  'mango-peru': {
+    foto: 'mango', cumplimiento: 92, etiqueta: 'Proveedor principal',
+    contactos: [{ nombre: 'Rosa Medina', cargo: 'Coordinadora comercial', estado: 'En línea' }, { nombre: 'Jorge Tello', cargo: 'Calidad y documentos', estado: 'Responde hoy' }],
+    historial: [{ fecha: '12 Nov', producto: 'mango-kent', cantidad: 16, total: 28800 }, { fecha: '18 Sep', producto: 'mango-kent', cantidad: 12, total: 21000 }, { fecha: '05 Jul', producto: 'mango-kent', cantidad: 8, total: 13600 }],
+    certificados: [['SENASA', 'Vigente hasta jun 2027', true], ['GlobalGAP', 'Vigente hasta nov 2027', true], ['Orgánico', 'En renovación', false]],
+    proximos: [{ id: 'mango-edward', nombre: 'Mango Edward', detalle: 'Cosecha desde enero' }]
+  },
+  'cacao-andino': {
+    foto: 'cacao-granos', cumplimiento: 84, etiqueta: 'Compra recurrente',
+    contactos: [{ nombre: 'Luis Quispe', cargo: 'Ventas', estado: 'Responde en 1 h' }],
+    historial: [{ fecha: '03 Nov', producto: 'cacao', cantidad: 10, total: 20000 }, { fecha: '02 Ago', producto: 'cacao', cantidad: 6, total: 11400 }, { fecha: '14 May', producto: 'cacao', cantidad: 5, total: 9500 }, { fecha: '20 Feb', producto: 'cacao', cantidad: 4, total: 7600 }],
+    certificados: [['Orgánico', 'Vigente hasta mar 2027', true], ['Comercio justo', 'Vigente hasta ago 2027', true]],
+    proximos: [{ id: 'cacao-enero', nombre: 'Cacao de nueva cosecha', detalle: 'Volumen libre desde enero' }]
+  },
+  'maca-junin': {
+    foto: 'quinua', cumplimiento: 68, etiqueta: 'Nuevo aliado',
+    contactos: [{ nombre: 'Elena Rojas', cargo: 'Gerente', estado: 'Responde hoy' }],
+    historial: [{ fecha: '21 Oct', producto: 'quinua', cantidad: 3, total: 6300 }, { fecha: '30 Ago', producto: 'quinua', cantidad: 2, total: 4200 }],
+    certificados: [['Orgánico', 'Vigente hasta dic 2027', true], ['SENASA', 'Vigente hasta oct 2027', true]],
+    proximos: []
+  }
+};
+
+// los consorcios sin ficha propia reciben una genérica a partir de sus datos
+function ficha(id) {
+  const c = consorcio(id);
+  const p = PRODUCTOS.find((x) => x.consorcio === id);
+  return FICHAS[id] ?? {
+    foto: p ? (p.foto ?? p.id) : 'cat-agro', cumplimiento: c.auditado ? 80 : 60, etiqueta: 'Por conocer',
+    contactos: [{ nombre: `Equipo ${c.siglas}`, cargo: 'Ventas', estado: 'Responde en 24 h' }],
+    historial: [],
+    certificados: (p?.certificados ?? ['SENASA']).map((n) => [n, 'Vigente', true]),
+    proximos: []
+  };
+}
+
+const conversacion = (id) => {
+  estado.conversaciones[id] = estado.conversaciones[id] ?? { sinLeer: 0, mensajes: [] };
+  return estado.conversaciones[id];
+};
 
 function guardarEstado(marcarCambio = true) {
   if (marcarCambio) estado.actualizado = Date.now();
@@ -203,6 +290,10 @@ function notificaciones() {
     estado.cotizaciones.filter((c) => c.estado === 'propuesta').forEach((c) => lista.push({
       id: `prop-${c.id}-${c.precio}`, tipo: 'aviso', grupo: 'hacer', icono: 'chat', titulo: 'Tienes una propuesta',
       texto: `${c.titulo}, ${c.volumen} t por ${soles(c.volumen * c.precio)}.`, accion: 'Ver propuesta', enlace: `cotizaciones.html?id=${c.id}`
+    }));
+    Object.entries(estado.conversaciones ?? {}).filter(([, conv]) => conv.sinLeer).forEach(([id, conv]) => lista.push({
+      id: `msg-${id}-${conv.mensajes.length}`, tipo: 'info', grupo: 'hacer', icono: 'chat', titulo: `Mensajes de ${consorcio(id).nombre}`,
+      texto: `${conv.sinLeer} sin leer en tu conversación.`, accion: 'Responder', enlace: `mensajes.html?c=${id}`
     }));
   }
   return lista;
