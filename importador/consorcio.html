@@ -4,35 +4,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mensajes | Nexo Export</title>
-  <link rel="icon" type="image/svg+xml" href="Imagenes/logo_solo.svg">
+  <title>Perfil del consorcio | Nexo Export</title>
+  <link rel="icon" type="image/svg+xml" href="../Imagenes/logo_solo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="acceso.css">
-  <link rel="stylesheet" href="panel.css">
-  <script src="cuentas.js" defer></script>
+  <link rel="stylesheet" href="../compartido/style.css">
+  <link rel="stylesheet" href="../acceso/acceso.css">
+  <link rel="stylesheet" href="../compartido/panel.css">
+  <script src="../compartido/cuentas.js" defer></script>
   <script src="datos.js" defer></script>
   <script src="panel.js" defer></script>
 </head>
 
-<body class="panel" data-pagina="mensajes">
+<body class="panel" data-pagina="consorcio">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <header class="panel-header vidrio-interior">
     <a href="mired.html" class="logo-header" aria-label="Nexo Export, ir al inicio del módulo">
-      <img src="Imagenes/Logo_letras_main.png" alt="Nexo Export" class="logo-img" width="168" height="56">
+      <img src="../Imagenes/Logo_letras_main.png" alt="Nexo Export" class="logo-img" width="168" height="56">
     </a>
 
     <!-- secciones + cambio de modulo (en movil se despliegan) -->
     <nav class="panel-nav" id="menu-panel" aria-label="Secciones del módulo Consorcios">
       <ul class="panel-nav-lista">
         <li><a href="mired.html" class="panel-nav-link">Mi red</a></li>
-        <li><a href="mensajes.html" class="panel-nav-link" aria-current="page">Mensajes</a></li>
-        <li><a href="consorcio.html" class="panel-nav-link">Perfil del consorcio</a></li>
+        <li><a href="mensajes.html" class="panel-nav-link">Mensajes</a></li>
+        <li><a href="consorcio.html" class="panel-nav-link" aria-current="page">Perfil del consorcio</a></li>
       </ul>
       <div class="selector-modulo" role="group" aria-label="Módulo">
         <a href="inicio.html" class="selector-opcion">Productos</a>
@@ -77,7 +77,7 @@
         <ol>
           <li>Importador</li>
           <li><a href="mired.html">Consorcios</a></li>
-          <li aria-current="page">Mensajes</li>
+          <li aria-current="page">Perfil del consorcio</li>
         </ol>
       </nav>
     </div>
@@ -89,61 +89,30 @@
   </div>
 
   <main class="panel-contenido" id="contenido">
-    <div class="pagina-cabecera">
-      <div class="pagina-titulo">
-        <svg class="icono" aria-hidden="true"><use href="#i-chat"></use></svg>
-        <div><h1>Mensajes</h1><p>Conversa, comparte documentos y cierra pedidos en un mismo hilo</p></div>
+    <section class="portada" id="portada" aria-label="Datos del consorcio"></section>
+
+    <section class="cifras" id="cifras" aria-label="Cifras del consorcio"></section>
+
+    <div class="ficha-layout">
+      <div class="ficha-principal">
+        <section class="lateral-bloque vidrio" aria-labelledby="disp-titulo">
+          <h2 id="disp-titulo">Productos y disponibilidad</h2>
+          <ul class="disponibilidad" id="disponibilidad"></ul>
+        </section>
+        <section class="lateral-bloque vidrio" aria-labelledby="hist-titulo">
+          <h2 id="hist-titulo">Tu historial de compras</h2>
+          <div class="tabla-contenedor" id="historial-compras"></div>
+        </section>
       </div>
-
-    </div>
-
-    <div class="msj-layout">
-      <section class="msj-lista vidrio" aria-labelledby="chats-titulo">
-        <h2 class="visualmente-oculto" id="chats-titulo">Conversaciones</h2>
-        <label class="buscador" for="buscar-chat">
-          <svg class="icono" aria-hidden="true"><use href="#i-buscar"></use></svg>
-          <span class="visualmente-oculto">Buscar conversación</span>
-          <input id="buscar-chat" type="search" placeholder="Buscar conversación…" autocomplete="off">
-        </label>
-        <div class="pestanas-filtro" role="group" aria-label="Filtrar conversaciones">
-          <button type="button" class="chip chip-chico" data-chats="todos" aria-pressed="true">Todos</button>
-          <button type="button" class="chip chip-chico" data-chats="sinleer" aria-pressed="false">Sin leer · <span class="cuenta-sinleer">0</span></button>
-          <button type="button" class="chip chip-chico" data-chats="pedidos" aria-pressed="false">Pedidos</button>
-        </div>
-        <ul class="chats" id="chats"></ul>
-      </section>
-
-      <section class="msj-hilo vidrio" aria-labelledby="hilo-titulo">
-        <h2 class="visualmente-oculto" id="hilo-titulo">Conversación</h2>
-        <div class="hilo-cabecera" id="hilo-cabecera"></div>
-        <ol class="hilo-mensajes" aria-live="polite"></ol>
-        <div class="respuestas-rapidas" role="group" aria-label="Respuestas rápidas">
-          <button type="button" class="chip chip-chico" data-rapida="¿Cuál es la fecha de embarque?">¿Fecha de embarque?</button>
-          <button type="button" class="chip chip-chico" data-rapida="¿Nos pueden enviar la ficha técnica del lote?">Pedir ficha técnica</button>
-          <button type="button" class="chip chip-chico" data-rapida="¿Podemos agendar una videollamada esta semana?">Agendar videollamada</button>
-        </div>
-        <form class="escribir escribir-chat" id="form-escribir">
-          <label class="btn-circulo" aria-label="Adjuntar archivo"><svg class="icono" aria-hidden="true"><use href="#i-clip"></use></svg>
-            <input type="file" id="adjuntar" class="visualmente-oculto" accept=".pdf,.jpg,.jpeg,.png">
-          </label>
-          <label class="visualmente-oculto" for="escribir-texto">Escribe un mensaje</label>
-          <input id="escribir-texto" type="text" autocomplete="off" maxlength="500" placeholder="Escribe un mensaje…">
-          <button type="button" class="btn-circulo" id="dictar" aria-label="Dictar mensaje"><svg class="icono" aria-hidden="true"><use href="#i-mic"></use></svg></button>
-          <button type="submit" class="btn-circulo btn-circulo-oscuro" aria-label="Enviar mensaje"><svg class="icono" aria-hidden="true"><use href="#i-enviar"></use></svg></button>
-        </form>
-      </section>
-
-      <aside class="msj-lateral">
-        <section class="lateral-bloque vidrio-celeste" id="pedido-chat" aria-live="polite"></section>
-        <section class="lateral-bloque vidrio" aria-labelledby="pendientes-titulo">
-          <h2 id="pendientes-titulo">Pendientes</h2>
-          <ul class="requisitos" id="pendientes-chat"></ul>
+      <aside class="ficha-lateral">
+        <section class="lateral-bloque vidrio" aria-labelledby="cert-titulo">
+          <h2 id="cert-titulo">Certificaciones</h2>
+          <ul class="lista-certificados" id="certificaciones"></ul>
         </section>
-        <section class="lateral-bloque vidrio" aria-labelledby="archivos-titulo">
-          <h2 id="archivos-titulo">Archivos compartidos</h2>
-          <ul class="lista-archivos" id="archivos-chat"></ul>
+        <section class="lateral-bloque vidrio-celeste" aria-labelledby="equipo-titulo">
+          <h2 id="equipo-titulo">Tu equipo de contacto</h2>
+          <ul class="lista-contactos" id="equipo"></ul>
         </section>
-        <a class="btn btn-azul btn-completo" id="perfil-chat" href="consorcio.html">Ver perfil del consorcio <svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
       </aside>
     </div>
   </main>
@@ -154,14 +123,14 @@
         <p class="footer-titulo">Empieza a conectar con el mundo</p>
         <p class="footer-texto">Descarga nuestra app y accede a guías gratuitas.</p>
       </div>
-      <img src="Imagenes/logo_solo.svg" alt="Isotipo de Nexo Export" class="footer-img" width="72" height="72" loading="lazy">
+      <img src="../Imagenes/logo_solo.svg" alt="Isotipo de Nexo Export" class="footer-img" width="72" height="72" loading="lazy">
     </div>
     <div class="footer-columnas">
       <div>
         <h2 class="footer-subtitulo">Ayuda</h2>
         <ul class="footer-lista">
           <li><a href="#" data-abrir-ayuda>Centro de ayuda</a></li>
-          <li><a href="index.html#preguntas">Preguntas frecuentes</a></li>
+          <li><a href="../index.html#preguntas">Preguntas frecuentes</a></li>
         </ul>
       </div>
       <div>
@@ -174,7 +143,7 @@
       <div>
         <h2 class="footer-subtitulo">Socios</h2>
         <ul class="footer-lista">
-          <li><a href="index.html#perfiles">Exportadores</a></li>
+          <li><a href="../index.html#perfiles">Exportadores</a></li>
           <li><a href="#" data-aviso="La sección de alianzas estará disponible pronto.">Alianzas</a></li>
         </ul>
       </div>
@@ -192,7 +161,7 @@
   <dialog class="dialogo" id="dlg-cotizar" aria-labelledby="cot-nombre">
     <form id="form-cotizar" class="dialogo-cuerpo" novalidate data-vista="editar">
       <div class="dialogo-cabecera">
-        <img class="cot-foto" src="Imagenes/logo_solo.svg" alt="" width="68" height="68">
+        <img class="cot-foto" src="../Imagenes/logo_solo.svg" alt="" width="68" height="68">
         <div><h2 class="cot-nombre" id="cot-nombre">Nueva cotización</h2><p class="cot-dlg-detalle"></p></div>
         <button type="button" class="btn-circulo btn-x" data-cerrar aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></button>
       </div>

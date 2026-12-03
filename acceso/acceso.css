@@ -24,10 +24,10 @@ body.pagina-acceso {
   justify-content: space-between;
   gap: 1.5rem;
   padding: 1.25rem 0.875rem 1.5rem;
-  background: url("Imagenes/acceso/cintas-importador.svg") center / cover no-repeat;
+  background: url("../Imagenes/acceso/cintas-importador.svg") center / cover no-repeat;
 }
 
-.perfil-exportador-activo .acceso-formulario { background-image: url("Imagenes/acceso/cintas-exportador.svg"); }
+.perfil-exportador-activo .acceso-formulario { background-image: url("../Imagenes/acceso/cintas-exportador.svg"); }
 
 .acceso-barra,
 .acceso-tarjeta,

@@ -4,36 +4,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio | Nexo Export</title>
-  <link rel="icon" type="image/svg+xml" href="Imagenes/logo_solo.svg">
+  <title>Envíos | Nexo Export</title>
+  <link rel="icon" type="image/svg+xml" href="../Imagenes/logo_solo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="acceso.css">
-  <link rel="stylesheet" href="panel.css">
-  <script src="cuentas.js" defer></script>
+  <link rel="stylesheet" href="../compartido/style.css">
+  <link rel="stylesheet" href="../acceso/acceso.css">
+  <link rel="stylesheet" href="../compartido/panel.css">
+  <script src="../compartido/cuentas.js" defer></script>
   <script src="datos.js" defer></script>
   <script src="panel.js" defer></script>
 </head>
 
-<body class="panel" data-pagina="inicio">
+<body class="panel" data-pagina="envios">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <header class="panel-header vidrio-interior">
     <a href="inicio.html" class="logo-header" aria-label="Nexo Export, ir al inicio del módulo">
-      <img src="Imagenes/Logo_letras_main.png" alt="Nexo Export" class="logo-img" width="168" height="56">
+      <img src="../Imagenes/Logo_letras_main.png" alt="Nexo Export" class="logo-img" width="168" height="56">
     </a>
 
     <!-- secciones + cambio de modulo (en movil se despliegan) -->
     <nav class="panel-nav" id="menu-panel" aria-label="Secciones del módulo Productos">
       <ul class="panel-nav-lista">
-        <li><a href="inicio.html" class="panel-nav-link" aria-current="page">Inicio</a></li>
+        <li><a href="inicio.html" class="panel-nav-link">Inicio</a></li>
         <li><a href="explorar.html" class="panel-nav-link">Explorar</a></li>
         <li><a href="cotizaciones.html" class="panel-nav-link">Cotizaciones</a></li>
-        <li><a href="envios.html" class="panel-nav-link">Envíos</a></li>
+        <li><a href="envios.html" class="panel-nav-link" aria-current="page">Envíos</a></li>
         <li><a href="favoritos.html" class="panel-nav-link">Favoritos</a></li>
       </ul>
       <div class="selector-modulo" role="group" aria-label="Módulo">
@@ -74,11 +74,12 @@
 
   <div class="barra-contexto">
     <div class="barra-izq">
-
+      <button type="button" class="btn btn-vidrio btn-chico btn-volver"><svg class="icono" aria-hidden="true"><use href="#i-volver"></use></svg> Volver</button>
       <nav class="ruta" aria-label="Ruta">
         <ol>
           <li>Importador</li>
-          <li aria-current="page">Inicio</li>
+          <li><a href="inicio.html">Inicio</a></li>
+          <li aria-current="page">Envíos</li>
         </ol>
       </nav>
     </div>
@@ -90,74 +91,28 @@
   </div>
 
   <main class="panel-contenido" id="contenido">
-    <section class="saludo" aria-labelledby="saludo-titulo">
-      <div class="saludo-fila">
-        <div class="saludo-persona"><span class="avatar" data-inicial></span><h1 class="saludo-titulo" id="saludo-titulo">¡Hola!</h1></div>
-        <div class="saludo-resumen"><h2>Tu actividad de hoy</h2><p id="resumen-hoy"></p></div>
-        <div class="saludo-guardados">Guardados: <a href="favoritos.html" class="avatares" id="avatares-guardados"></a></div>
+    <div class="pagina-cabecera">
+      <div class="pagina-titulo">
+        <svg class="icono" aria-hidden="true"><use href="#i-barco"></use></svg>
+        <div><h1>Envíos</h1><p>Sigue tu carga desde Perú hasta el puerto de destino</p></div>
       </div>
+      <button type="button" class="btn btn-azul btn-grande" data-cotizar>Iniciar nuevo proceso <svg class="icono" aria-hidden="true"><use href="#i-mas"></use></svg></button>
+    </div>
 
-      <div class="tablero">
-        <aside class="tablero-resumen" aria-label="Resumen">
-          <label class="selector-envio vidrio">
-            <svg class="icono" aria-hidden="true"><use href="#i-caja"></use></svg>
-            <span class="visualmente-oculto">Envío que quieres ver</span>
-            <select id="envio-elegido"></select>
-          </label>
-          <p class="avance-grande"><span id="avance-numero">0%</span><span id="avance-texto"></span></p>
-          <div class="actividad vidrio-celeste">
-            <div class="actividad-cabecera"><h3>Tu actividad</h3><span class="etiqueta-oscura">Resumen</span></div>
-            <dl id="actividad"></dl>
-          </div>
-          <button type="button" class="btn btn-azul btn-completo" data-cotizar>Iniciar nuevo proceso <svg class="icono" aria-hidden="true"><use href="#i-mas"></use></svg></button>
-        </aside>
+    <div id="alerta-envios" aria-live="polite"></div>
 
-        <section aria-labelledby="envios-inicio-titulo">
-          <h2 class="visualmente-oculto" id="envios-inicio-titulo">Envíos en seguimiento</h2>
-          <div id="lista-envios-inicio"></div>
-        </section>
-
-        <aside class="tablero-acciones" aria-labelledby="acciones-titulo">
-          <h2 class="acciones-titulo" id="acciones-titulo"><svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg> Acciones rápidas</h2>
-          <ul class="acciones-lista">
-            <li><button type="button" class="accion vidrio" data-cotizar><svg class="icono" aria-hidden="true"><use href="#i-cotizar"></use></svg><span>Pedir una cotización a un consorcio peruano</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></button></li>
-            <li><a class="accion vidrio" href="favoritos.html#comparador"><svg class="icono" aria-hidden="true"><use href="#i-comparar"></use></svg><span>Comparar consorcios guardados</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a></li>
-            <li><a class="accion vidrio" href="explorar.html?filtro=senasa"><svg class="icono" aria-hidden="true"><use href="#i-escudo"></use></svg><span>Revisar certificados antes de comprar</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a></li>
-          </ul>
-          <div class="voz vidrio-oscuro">
-            <span class="etiqueta-clara">Búsqueda por voz</span>
-            <p class="voz-pregunta">¿Qué producto quieres importar?</p>
-            <div class="voz-ondas" aria-hidden="true"><span style="height:10px"></span><span style="height:18px"></span><span style="height:30px"></span><span style="height:44px"></span><span style="height:26px"></span><span style="height:14px"></span><span style="height:22px"></span><span style="height:38px"></span><span style="height:48px"></span><span style="height:32px"></span><span style="height:16px"></span><span style="height:24px"></span><span style="height:40px"></span><span style="height:28px"></span><span style="height:12px"></span><span style="height:20px"></span><span style="height:34px"></span><span style="height:22px"></span><span style="height:10px"></span><span style="height:16px"></span><span style="height:28px"></span><span style="height:18px"></span><span style="height:8px"></span></div>
-            <button type="button" class="voz-boton" aria-label="Buscar por voz"><svg class="icono" aria-hidden="true"><use href="#i-mic"></use></svg></button>
-            <p class="voz-estado" aria-live="polite"></p>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="bloque" id="cotizaciones-curso" aria-labelledby="cotizaciones-curso-titulo">
-      <div class="bloque-cabecera">
-        <div><h2 class="bloque-titulo" id="cotizaciones-curso-titulo">Cotizaciones en curso</h2><p class="bloque-texto">Sigue cada negociación con tu consorcio</p></div>
-        <a class="btn btn-blanco btn-chico" href="cotizaciones.html">Ver todas <svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
-      </div>
-      <div class="grilla-3" id="cotizaciones-inicio"></div>
-    </section>
-
-    <section class="bloque" id="recomendaciones" aria-labelledby="recomendaciones-titulo">
-      <div class="bloque-cabecera">
-        <div><h2 class="bloque-titulo" id="recomendaciones-titulo">Recomendaciones para ti</h2><p class="bloque-texto">Según tus búsquedas y cotizaciones</p></div>
-        <a class="btn btn-blanco btn-chico" href="explorar.html">Ver todas <svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
-      </div>
-      <div class="grilla-4" id="recomendados"></div>
-    </section>
-
-    <section class="bloque" id="nuevos-consorcios" aria-labelledby="nuevos-consorcios-titulo">
-      <div class="bloque-cabecera">
-        <div><h2 class="bloque-titulo" id="nuevos-consorcios-titulo">Explora nuevos consorcios</h2><p class="bloque-texto">Agrupaciones de MYPEs peruanas listas para exportar</p></div>
-        <a class="btn btn-blanco btn-chico" href="explorar.html#consorcios">Ver todas <svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
-      </div>
-      <div class="grilla-4" id="nuevos"></div>
-    </section>
+    <div class="env-layout">
+      <section class="env-lista" aria-labelledby="lista-env-titulo">
+        <h2 class="visualmente-oculto" id="lista-env-titulo">Lista de envíos</h2>
+        <div class="pestanas-filtro" role="group" aria-label="Filtrar envíos">
+          <button type="button" class="chip" data-grupo="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="chip" data-grupo="activos" aria-pressed="false">Activos</button>
+          <button type="button" class="chip" data-grupo="entregados" aria-pressed="false">Entregados</button>
+        </div>
+        <div id="lista-envios"></div>
+      </section>
+      <div id="detalle-envio"></div>
+    </div>
   </main>
 
   <footer class="footer">
@@ -166,14 +121,14 @@
         <p class="footer-titulo">Empieza a conectar con el mundo</p>
         <p class="footer-texto">Descarga nuestra app y accede a guías gratuitas.</p>
       </div>
-      <img src="Imagenes/logo_solo.svg" alt="Isotipo de Nexo Export" class="footer-img" width="72" height="72" loading="lazy">
+      <img src="../Imagenes/logo_solo.svg" alt="Isotipo de Nexo Export" class="footer-img" width="72" height="72" loading="lazy">
     </div>
     <div class="footer-columnas">
       <div>
         <h2 class="footer-subtitulo">Ayuda</h2>
         <ul class="footer-lista">
           <li><a href="#" data-abrir-ayuda>Centro de ayuda</a></li>
-          <li><a href="index.html#preguntas">Preguntas frecuentes</a></li>
+          <li><a href="../index.html#preguntas">Preguntas frecuentes</a></li>
         </ul>
       </div>
       <div>
@@ -186,7 +141,7 @@
       <div>
         <h2 class="footer-subtitulo">Socios</h2>
         <ul class="footer-lista">
-          <li><a href="index.html#perfiles">Exportadores</a></li>
+          <li><a href="../index.html#perfiles">Exportadores</a></li>
           <li><a href="#" data-aviso="La sección de alianzas estará disponible pronto.">Alianzas</a></li>
         </ul>
       </div>
@@ -204,7 +159,7 @@
   <dialog class="dialogo" id="dlg-cotizar" aria-labelledby="cot-nombre">
     <form id="form-cotizar" class="dialogo-cuerpo" novalidate data-vista="editar">
       <div class="dialogo-cabecera">
-        <img class="cot-foto" src="Imagenes/logo_solo.svg" alt="" width="68" height="68">
+        <img class="cot-foto" src="../Imagenes/logo_solo.svg" alt="" width="68" height="68">
         <div><h2 class="cot-nombre" id="cot-nombre">Nueva cotización</h2><p class="cot-dlg-detalle"></p></div>
         <button type="button" class="btn-circulo btn-x" data-cerrar aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></button>
       </div>
@@ -367,6 +322,67 @@
       </div>
       <div class="notif-contenido"></div>
       <button type="button" class="enlace" id="leer-todo">Marcar todo como leído</button>
+    </div>
+  </dialog>
+
+  <!-- ventana: corregir documento -->
+  <dialog class="dialogo" id="dlg-documento" aria-labelledby="doc-titulo">
+    <div class="dialogo-cuerpo">
+      <div class="dialogo-cabecera">
+        <svg class="icono dialogo-icono dialogo-icono-rojo" aria-hidden="true"><use href="#i-alerta"></use></svg>
+        <div><h2 id="doc-titulo">No pudimos leer tu documento</h2><p class="doc-sub"></p></div>
+        <button type="button" class="btn-circulo btn-x" data-cerrar aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></button>
+      </div>
+      <p class="doc-motivo"></p>
+      <div class="comparacion">
+        <figure><span class="hoja-ejemplo hoja-borrosa"><span></span><span></span><span></span><span></span><b>Vence: 10/01/2027</b></span><figcaption><svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg> Tu archivo</figcaption></figure>
+        <figure><span class="hoja-ejemplo"><span></span><span></span><span></span><span></span><b>Vence: 10/01/2027</b></span><figcaption><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Así debe verse</figcaption></figure>
+      </div>
+      <ul class="consejos">
+        <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Buena luz</li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Hoja completa</li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Sin sombras</li>
+      </ul>
+      <div class="zona-carga">
+        <svg class="icono" aria-hidden="true"><use href="#i-subir"></use></svg>
+        <p><strong>Arrastra el archivo aquí</strong></p>
+        <p class="tenue">PDF, JPG o PNG · máximo 10 MB</p>
+      </div>
+      <p class="doc-error" role="alert"></p>
+      <div class="botones-carga">
+        <label class="btn btn-vidrio"><svg class="icono" aria-hidden="true"><use href="#i-camara"></use></svg> Tomar otra foto
+          <input type="file" id="tomar-foto" accept="image/*" capture="environment">
+        </label>
+        <label class="btn btn-azul"><svg class="icono" aria-hidden="true"><use href="#i-subir"></use></svg> Subir archivo
+          <input type="file" id="elegir-archivo" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+        </label>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ventana: validando el documento -->
+  <dialog class="dialogo" id="dlg-validando" aria-labelledby="validando-titulo">
+    <div class="dialogo-cuerpo">
+      <div class="dialogo-cabecera">
+        <svg class="icono dialogo-icono" aria-hidden="true"><use href="#i-reloj"></use></svg>
+        <div><h2 id="validando-titulo">Lo estamos revisando</h2><p>Respuesta en menos de 24 horas</p></div>
+        <button type="button" class="btn-circulo btn-x" data-cerrar aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></button>
+      </div>
+      <div class="archivo">
+        <div class="archivo-fila"><svg class="icono" aria-hidden="true"><use href="#i-documento"></use></svg><span class="validando-archivo"></span><span class="validando-porcentaje" aria-live="polite">0%</span></div>
+        <span class="barra"><span class="barra-relleno"></span></span>
+      </div>
+      <ol class="que-sigue validando-pasos">
+        <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg><strong>Recibido</strong>Hace un momento</li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-buscar"></use></svg><strong>En revisión</strong>Ahora</li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-campana"></use></svg><strong>Te avisamos</strong>Al terminar</li>
+      </ol>
+      <div class="dialogo-pie">
+        <div class="botones">
+          <button type="button" class="btn btn-vidrio" id="cambiar-archivo">Cambiar archivo</button>
+          <button type="button" class="btn btn-azul" data-cerrar>Seguir navegando</button>
+        </div>
+      </div>
     </div>
   </dialog>
 

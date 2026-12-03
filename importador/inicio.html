@@ -4,39 +4,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Perfil del consorcio | Nexo Export</title>
-  <link rel="icon" type="image/svg+xml" href="Imagenes/logo_solo.svg">
+  <title>Inicio | Nexo Export</title>
+  <link rel="icon" type="image/svg+xml" href="../Imagenes/logo_solo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="acceso.css">
-  <link rel="stylesheet" href="panel.css">
-  <script src="cuentas.js" defer></script>
+  <link rel="stylesheet" href="../compartido/style.css">
+  <link rel="stylesheet" href="../acceso/acceso.css">
+  <link rel="stylesheet" href="../compartido/panel.css">
+  <script src="../compartido/cuentas.js" defer></script>
   <script src="datos.js" defer></script>
   <script src="panel.js" defer></script>
 </head>
 
-<body class="panel" data-pagina="consorcio">
+<body class="panel" data-pagina="inicio">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <header class="panel-header vidrio-interior">
-    <a href="mired.html" class="logo-header" aria-label="Nexo Export, ir al inicio del módulo">
-      <img src="Imagenes/Logo_letras_main.png" alt="Nexo Export" class="logo-img" width="168" height="56">
+    <a href="inicio.html" class="logo-header" aria-label="Nexo Export, ir al inicio del módulo">
+      <img src="../Imagenes/Logo_letras_main.png" alt="Nexo Export" class="logo-img" width="168" height="56">
     </a>
 
     <!-- secciones + cambio de modulo (en movil se despliegan) -->
-    <nav class="panel-nav" id="menu-panel" aria-label="Secciones del módulo Consorcios">
+    <nav class="panel-nav" id="menu-panel" aria-label="Secciones del módulo Productos">
       <ul class="panel-nav-lista">
-        <li><a href="mired.html" class="panel-nav-link">Mi red</a></li>
-        <li><a href="mensajes.html" class="panel-nav-link">Mensajes</a></li>
-        <li><a href="consorcio.html" class="panel-nav-link" aria-current="page">Perfil del consorcio</a></li>
+        <li><a href="inicio.html" class="panel-nav-link" aria-current="page">Inicio</a></li>
+        <li><a href="explorar.html" class="panel-nav-link">Explorar</a></li>
+        <li><a href="cotizaciones.html" class="panel-nav-link">Cotizaciones</a></li>
+        <li><a href="envios.html" class="panel-nav-link">Envíos</a></li>
+        <li><a href="favoritos.html" class="panel-nav-link">Favoritos</a></li>
       </ul>
       <div class="selector-modulo" role="group" aria-label="Módulo">
-        <a href="inicio.html" class="selector-opcion">Productos</a>
-        <a href="mired.html" class="selector-opcion" aria-current="true">Consorcios</a>
+        <a href="inicio.html" class="selector-opcion" aria-current="true">Productos</a>
+        <a href="mired.html" class="selector-opcion">Consorcios</a>
       </div>
     </nav>
 
@@ -72,12 +74,11 @@
 
   <div class="barra-contexto">
     <div class="barra-izq">
-      <button type="button" class="btn btn-vidrio btn-chico btn-volver"><svg class="icono" aria-hidden="true"><use href="#i-volver"></use></svg> Volver</button>
+
       <nav class="ruta" aria-label="Ruta">
         <ol>
           <li>Importador</li>
-          <li><a href="mired.html">Consorcios</a></li>
-          <li aria-current="page">Perfil del consorcio</li>
+          <li aria-current="page">Inicio</li>
         </ol>
       </nav>
     </div>
@@ -89,32 +90,74 @@
   </div>
 
   <main class="panel-contenido" id="contenido">
-    <section class="portada" id="portada" aria-label="Datos del consorcio"></section>
-
-    <section class="cifras" id="cifras" aria-label="Cifras del consorcio"></section>
-
-    <div class="ficha-layout">
-      <div class="ficha-principal">
-        <section class="lateral-bloque vidrio" aria-labelledby="disp-titulo">
-          <h2 id="disp-titulo">Productos y disponibilidad</h2>
-          <ul class="disponibilidad" id="disponibilidad"></ul>
-        </section>
-        <section class="lateral-bloque vidrio" aria-labelledby="hist-titulo">
-          <h2 id="hist-titulo">Tu historial de compras</h2>
-          <div class="tabla-contenedor" id="historial-compras"></div>
-        </section>
+    <section class="saludo" aria-labelledby="saludo-titulo">
+      <div class="saludo-fila">
+        <div class="saludo-persona"><span class="avatar" data-inicial></span><h1 class="saludo-titulo" id="saludo-titulo">¡Hola!</h1></div>
+        <div class="saludo-resumen"><h2>Tu actividad de hoy</h2><p id="resumen-hoy"></p></div>
+        <div class="saludo-guardados">Guardados: <a href="favoritos.html" class="avatares" id="avatares-guardados"></a></div>
       </div>
-      <aside class="ficha-lateral">
-        <section class="lateral-bloque vidrio" aria-labelledby="cert-titulo">
-          <h2 id="cert-titulo">Certificaciones</h2>
-          <ul class="lista-certificados" id="certificaciones"></ul>
+
+      <div class="tablero">
+        <aside class="tablero-resumen" aria-label="Resumen">
+          <label class="selector-envio vidrio">
+            <svg class="icono" aria-hidden="true"><use href="#i-caja"></use></svg>
+            <span class="visualmente-oculto">Envío que quieres ver</span>
+            <select id="envio-elegido"></select>
+          </label>
+          <p class="avance-grande"><span id="avance-numero">0%</span><span id="avance-texto"></span></p>
+          <div class="actividad vidrio-celeste">
+            <div class="actividad-cabecera"><h3>Tu actividad</h3><span class="etiqueta-oscura">Resumen</span></div>
+            <dl id="actividad"></dl>
+          </div>
+          <button type="button" class="btn btn-azul btn-completo" data-cotizar>Iniciar nuevo proceso <svg class="icono" aria-hidden="true"><use href="#i-mas"></use></svg></button>
+        </aside>
+
+        <section aria-labelledby="envios-inicio-titulo">
+          <h2 class="visualmente-oculto" id="envios-inicio-titulo">Envíos en seguimiento</h2>
+          <div id="lista-envios-inicio"></div>
         </section>
-        <section class="lateral-bloque vidrio-celeste" aria-labelledby="equipo-titulo">
-          <h2 id="equipo-titulo">Tu equipo de contacto</h2>
-          <ul class="lista-contactos" id="equipo"></ul>
-        </section>
-      </aside>
-    </div>
+
+        <aside class="tablero-acciones" aria-labelledby="acciones-titulo">
+          <h2 class="acciones-titulo" id="acciones-titulo"><svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg> Acciones rápidas</h2>
+          <ul class="acciones-lista">
+            <li><button type="button" class="accion vidrio" data-cotizar><svg class="icono" aria-hidden="true"><use href="#i-cotizar"></use></svg><span>Pedir una cotización a un consorcio peruano</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></button></li>
+            <li><a class="accion vidrio" href="favoritos.html#comparador"><svg class="icono" aria-hidden="true"><use href="#i-comparar"></use></svg><span>Comparar consorcios guardados</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a></li>
+            <li><a class="accion vidrio" href="explorar.html?filtro=senasa"><svg class="icono" aria-hidden="true"><use href="#i-escudo"></use></svg><span>Revisar certificados antes de comprar</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a></li>
+          </ul>
+          <div class="voz vidrio-oscuro">
+            <span class="etiqueta-clara">Búsqueda por voz</span>
+            <p class="voz-pregunta">¿Qué producto quieres importar?</p>
+            <div class="voz-ondas" aria-hidden="true"><span style="height:10px"></span><span style="height:18px"></span><span style="height:30px"></span><span style="height:44px"></span><span style="height:26px"></span><span style="height:14px"></span><span style="height:22px"></span><span style="height:38px"></span><span style="height:48px"></span><span style="height:32px"></span><span style="height:16px"></span><span style="height:24px"></span><span style="height:40px"></span><span style="height:28px"></span><span style="height:12px"></span><span style="height:20px"></span><span style="height:34px"></span><span style="height:22px"></span><span style="height:10px"></span><span style="height:16px"></span><span style="height:28px"></span><span style="height:18px"></span><span style="height:8px"></span></div>
+            <button type="button" class="voz-boton" aria-label="Buscar por voz"><svg class="icono" aria-hidden="true"><use href="#i-mic"></use></svg></button>
+            <p class="voz-estado" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bloque" id="cotizaciones-curso" aria-labelledby="cotizaciones-curso-titulo">
+      <div class="bloque-cabecera">
+        <div><h2 class="bloque-titulo" id="cotizaciones-curso-titulo">Cotizaciones en curso</h2><p class="bloque-texto">Sigue cada negociación con tu consorcio</p></div>
+        <a class="btn btn-blanco btn-chico" href="cotizaciones.html">Ver todas <svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
+      </div>
+      <div class="grilla-3" id="cotizaciones-inicio"></div>
+    </section>
+
+    <section class="bloque" id="recomendaciones" aria-labelledby="recomendaciones-titulo">
+      <div class="bloque-cabecera">
+        <div><h2 class="bloque-titulo" id="recomendaciones-titulo">Recomendaciones para ti</h2><p class="bloque-texto">Según tus búsquedas y cotizaciones</p></div>
+        <a class="btn btn-blanco btn-chico" href="explorar.html">Ver todas <svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
+      </div>
+      <div class="grilla-4" id="recomendados"></div>
+    </section>
+
+    <section class="bloque" id="nuevos-consorcios" aria-labelledby="nuevos-consorcios-titulo">
+      <div class="bloque-cabecera">
+        <div><h2 class="bloque-titulo" id="nuevos-consorcios-titulo">Explora nuevos consorcios</h2><p class="bloque-texto">Agrupaciones de MYPEs peruanas listas para exportar</p></div>
+        <a class="btn btn-blanco btn-chico" href="explorar.html#consorcios">Ver todas <svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
+      </div>
+      <div class="grilla-4" id="nuevos"></div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -123,14 +166,14 @@
         <p class="footer-titulo">Empieza a conectar con el mundo</p>
         <p class="footer-texto">Descarga nuestra app y accede a guías gratuitas.</p>
       </div>
-      <img src="Imagenes/logo_solo.svg" alt="Isotipo de Nexo Export" class="footer-img" width="72" height="72" loading="lazy">
+      <img src="../Imagenes/logo_solo.svg" alt="Isotipo de Nexo Export" class="footer-img" width="72" height="72" loading="lazy">
     </div>
     <div class="footer-columnas">
       <div>
         <h2 class="footer-subtitulo">Ayuda</h2>
         <ul class="footer-lista">
           <li><a href="#" data-abrir-ayuda>Centro de ayuda</a></li>
-          <li><a href="index.html#preguntas">Preguntas frecuentes</a></li>
+          <li><a href="../index.html#preguntas">Preguntas frecuentes</a></li>
         </ul>
       </div>
       <div>
@@ -143,7 +186,7 @@
       <div>
         <h2 class="footer-subtitulo">Socios</h2>
         <ul class="footer-lista">
-          <li><a href="index.html#perfiles">Exportadores</a></li>
+          <li><a href="../index.html#perfiles">Exportadores</a></li>
           <li><a href="#" data-aviso="La sección de alianzas estará disponible pronto.">Alianzas</a></li>
         </ul>
       </div>
@@ -161,7 +204,7 @@
   <dialog class="dialogo" id="dlg-cotizar" aria-labelledby="cot-nombre">
     <form id="form-cotizar" class="dialogo-cuerpo" novalidate data-vista="editar">
       <div class="dialogo-cabecera">
-        <img class="cot-foto" src="Imagenes/logo_solo.svg" alt="" width="68" height="68">
+        <img class="cot-foto" src="../Imagenes/logo_solo.svg" alt="" width="68" height="68">
         <div><h2 class="cot-nombre" id="cot-nombre">Nueva cotización</h2><p class="cot-dlg-detalle"></p></div>
         <button type="button" class="btn-circulo btn-x" data-cerrar aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></button>
       </div>
