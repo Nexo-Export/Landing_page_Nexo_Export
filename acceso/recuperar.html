@@ -5,15 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Recuperar contraseña | Nexo Export</title>
-  <link rel="icon" type="image/svg+xml" href="Imagenes/logo_solo.svg">
+  <link rel="icon" type="image/svg+xml" href="../Imagenes/logo_solo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../compartido/style.css">
   <link rel="stylesheet" href="acceso.css">
-  <script src="cuentas.js" defer></script>
+  <script src="../compartido/cuentas.js" defer></script>
   <script src="acceso.js" defer></script>
 </head>
 
@@ -21,11 +21,11 @@
   <main class="acceso">
     <section class="acceso-formulario">
       <div class="acceso-barra">
-        <a href="index.html" class="logo-header" aria-label="Nexo Export, ir al inicio">
-          <img src="Imagenes/Logo_letras_main.png" alt="Nexo Export" class="logo-img" width="168" height="56">
+        <a href="../index.html" class="logo-header" aria-label="Nexo Export, ir al inicio">
+          <img src="../Imagenes/Logo_letras_main.png" alt="Nexo Export" class="logo-img" width="168" height="56">
         </a>
-        <a href="index.html" class="btn btn-vidrio btn-volver">
-          <img src="Imagenes/acceso/volver.svg" alt="" width="15" height="15">
+        <a href="../index.html" class="btn btn-vidrio btn-volver">
+          <img src="../Imagenes/acceso/volver.svg" alt="" width="15" height="15">
           Inicio
         </a>
       </div>
@@ -37,12 +37,12 @@
           <div class="campo">
             <label class="campo-etiqueta" for="identificador">Correo o celular</label>
             <div class="campo-caja">
-              <img src="Imagenes/acceso/correo.svg" alt="" width="18" height="18">
+              <img src="../Imagenes/acceso/correo.svg" alt="" width="18" height="18">
               <input id="identificador" name="identificador" type="text" autocomplete="username" placeholder="tucorreo@empresa.com" data-validar="identificador" aria-describedby="identificador-ayuda">
             </div>
             <p class="campo-ayuda" id="identificador-ayuda" aria-live="polite">Usa el mismo dato con el que te registraste.</p>
           </div>
-          <button type="submit" class="btn btn-azul btn-completo">Enviar código <img src="Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></button>
+          <button type="submit" class="btn btn-azul btn-completo">Enviar código <img src="../Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></button>
           <a class="btn btn-vidrio btn-completo" data-volver-ingreso href="ingresar.html">Volver a ingresar</a>
         </form>
         <form id="form-nueva" novalidate hidden>
@@ -60,28 +60,28 @@
           <div class="campo">
             <label class="campo-etiqueta" for="clave">Contraseña</label>
             <div class="campo-caja">
-              <img src="Imagenes/acceso/candado.svg" alt="" width="18" height="18">
+              <img src="../Imagenes/acceso/candado.svg" alt="" width="18" height="18">
               <input id="clave" name="clave" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" data-validar="clave" aria-describedby="clave-ayuda">
-              <button type="button" class="ver-clave" aria-label="Mostrar contraseña" aria-pressed="false"><img src="Imagenes/acceso/ojo.svg" alt="" width="18" height="18"></button>
+              <button type="button" class="ver-clave" aria-label="Mostrar contraseña" aria-pressed="false"><img src="../Imagenes/acceso/ojo.svg" alt="" width="18" height="18"></button>
             </div>
             <p class="campo-ayuda" id="clave-ayuda" aria-live="polite">Combina letras, números y un símbolo.</p>
           </div>
           <div class="campo">
             <label class="campo-etiqueta" for="repetir">Repite la contraseña</label>
             <div class="campo-caja">
-              <img src="Imagenes/acceso/candado.svg" alt="" width="18" height="18">
+              <img src="../Imagenes/acceso/candado.svg" alt="" width="18" height="18">
               <input id="repetir" name="repetir" type="password" autocomplete="new-password" placeholder="La misma contraseña" data-validar="requerido" data-igual-a="clave" aria-describedby="repetir-ayuda">
-              <button type="button" class="ver-clave" aria-label="Mostrar contraseña" aria-pressed="false"><img src="Imagenes/acceso/ojo.svg" alt="" width="18" height="18"></button>
+              <button type="button" class="ver-clave" aria-label="Mostrar contraseña" aria-pressed="false"><img src="../Imagenes/acceso/ojo.svg" alt="" width="18" height="18"></button>
             </div>
             <p class="campo-ayuda" id="repetir-ayuda" aria-live="polite"></p>
           </div>
-          <button type="submit" class="btn btn-azul btn-completo">Guardar contraseña <img src="Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></button>
+          <button type="submit" class="btn btn-azul btn-completo">Guardar contraseña <img src="../Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></button>
           <a class="btn btn-vidrio btn-completo" data-volver-ingreso href="ingresar.html">Cancelar</a>
         </form>
       </div>
 
       <div class="acceso-ayuda">
-        <img src="Imagenes/acceso/ayuda.svg" alt="" width="22" height="22">
+        <img src="../Imagenes/acceso/ayuda.svg" alt="" width="22" height="22">
         <p><strong>¿Necesitas ayuda para entrar?</strong>Escríbenos y te acompañamos paso a paso.</p>
         <button type="button" class="enlace" data-aviso="El canal de soporte estará disponible pronto.">Contactar</button>
       </div>
@@ -89,14 +89,14 @@
 
     <!-- panel derecho, el contenido cambia segun el perfil -->
     <aside class="acceso-panel">
-      <img src="Imagenes/acceso/isotipo-azul.png" alt="Isotipo de Nexo Export" class="acceso-isotipo" width="500" height="500">
+      <img src="../Imagenes/acceso/isotipo-azul.png" alt="Isotipo de Nexo Export" class="acceso-isotipo" width="500" height="500">
       <div class="acceso-mensaje vidrio">
         <h2>Conectando productores con el mundo</h2>
         <p>Una sola plataforma para quienes producen y quienes importan.</p>
         <ul>
-          <li><img src="Imagenes/acceso/panel-hoja.svg" alt="" width="17" height="17">Exportadores</li>
-          <li><img src="Imagenes/acceso/panel-globo.svg" alt="" width="17" height="17">Importadores</li>
-          <li><img src="Imagenes/acceso/panel-escudo.svg" alt="" width="17" height="17">Confianza</li>
+          <li><img src="../Imagenes/acceso/panel-hoja.svg" alt="" width="17" height="17">Exportadores</li>
+          <li><img src="../Imagenes/acceso/panel-globo.svg" alt="" width="17" height="17">Importadores</li>
+          <li><img src="../Imagenes/acceso/panel-escudo.svg" alt="" width="17" height="17">Confianza</li>
         </ul>
       </div>
     </aside>

@@ -147,7 +147,7 @@ function estadoInicial() {
 const producto = (id) => PRODUCTOS.find((p) => p.id === id);
 const consorcio = (id) => CONSORCIOS.find((c) => c.id === id);
 const categoria = (id) => CATEGORIAS.find((c) => c.id === id);
-const fotoProducto = (p) => `Imagenes/productos/${p.foto ?? p.id}.jpg`;
+const fotoProducto = (p) => `../Imagenes/productos/${p.foto ?? p.id}.jpg`;
 const libres = (c) => Math.max(0, c.capacidad - c.comprometido);
 
 // ------ formatos peruanos ------

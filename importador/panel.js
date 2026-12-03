@@ -159,7 +159,7 @@ function prepararCabecera() {
 
   $('#cerrar-sesion').addEventListener('click', () => {
     cerrarSesion();
-    location.href = 'index.html';
+    location.href = '../index.html';
   });
 }
 
@@ -386,7 +386,7 @@ function listaEtapas(etapas, compacta = false) {
   </ol>`;
 }
 
-const fotoCotizacion = (c) => c.foto ? `Imagenes/productos/${c.foto}.jpg` : 'Imagenes/productos/cat-agro.jpg';
+const fotoCotizacion = (c) => c.foto ? `../Imagenes/productos/${c.foto}.jpg` : '../Imagenes/productos/cat-agro.jpg';
 const nombreProveedor = (c) => (c.consorcio ? consorcio(c.consorcio).nombre : c.proveedor) || 'Por asignar';
 
 
@@ -597,7 +597,7 @@ function pintarCotizar() {
   const p = producto(c.producto.value);
   const otro = c.producto.value === 'otro';
 
-  $('.cot-foto', form).src = p ? fotoProducto(p) : 'Imagenes/logo_solo.svg';
+  $('.cot-foto', form).src = p ? fotoProducto(p) : '../Imagenes/logo_solo.svg';
   $('.cot-nombre', form).textContent = p ? p.nombre : otro ? (c.otro.value.trim() || 'Producto a medida') : 'Nueva cotización';
   $('.cot-dlg-detalle', form).textContent = p ? `${p.proveedor} · ${precioUnidad(p)}` : 'Elige un producto para ver su precio';
   $('.campo-otro', form).hidden = !otro;
@@ -1017,7 +1017,7 @@ function paginaExplorar() {
   // secciones fijas
   $('#grilla-categorias').innerHTML = CATEGORIAS.map((c) => `
     <button type="button" class="categoria vidrio" data-cat="${c.id}" aria-pressed="false">
-      <img src="Imagenes/productos/${c.foto}.jpg" alt="" width="290" height="150" loading="lazy">
+      <img src="../Imagenes/productos/${c.foto}.jpg" alt="" width="290" height="150" loading="lazy">
       <span class="categoria-pie">
         <span><strong>${esc(c.nombre)}</strong><small>${c.consorcios} consorcios</small></span>
         <span class="circulo-flecha">${icono('flecha')}</span>
@@ -1802,7 +1802,7 @@ function paginaMiRed() {
       const p = PRODUCTOS.find((x) => x.consorcio === c.id);
       const disponible = p ? `${p.nombre} · ${cantidad(p.disponible, p.unidad)} libres` : f.proximos[0]?.detalle ?? `${libres(c)} t libres`;
       return `<article class="proveedor vidrio">
-        <img class="proveedor-foto" src="Imagenes/productos/${f.foto}.jpg" alt="" width="170" height="206" loading="lazy">
+        <img class="proveedor-foto" src="../Imagenes/productos/${f.foto}.jpg" alt="" width="170" height="206" loading="lazy">
         <div class="proveedor-cuerpo">
           <div class="proveedor-cabecera">
             ${avatarContacto({ nombre: c.siglas, estado: contacto.estado }, c.color)}
@@ -2040,7 +2040,7 @@ function paginaConsorcio() {
 
   refrescar = () => {
     const guardado = esFavorito('consorcios', id);
-    $('#portada').style.backgroundImage = `linear-gradient(105deg, rgba(3, 43, 61, 0.9), rgba(3, 43, 61, 0.25) 75%), url('Imagenes/productos/${f.foto}.jpg')`;
+    $('#portada').style.backgroundImage = `linear-gradient(105deg, rgba(3, 43, 61, 0.9), rgba(3, 43, 61, 0.25) 75%), url('../Imagenes/productos/${f.foto}.jpg')`;
     $('#portada').innerHTML = `
       <div class="portada-identidad">
         ${avatarContacto({ nombre: c.siglas, estado: f.contactos[0].estado }, c.color, 'avatar-grande')}
@@ -2067,7 +2067,7 @@ function paginaConsorcio() {
       </li>`).join('') + f.proximos.map((x) => {
         const activo = estado.alertas.includes(x.id);
         return `<li>
-        <img src="Imagenes/productos/${f.foto}.jpg" alt="" width="84" height="72">
+        <img src="../Imagenes/productos/${f.foto}.jpg" alt="" width="84" height="72">
         <div class="disp-texto"><strong>${esc(x.nombre)}</strong><small>${esc(x.detalle)}</small></div>
         <span class="disp-precio">Por definir</span>
         <button type="button" class="btn ${activo ? 'btn-celeste' : 'btn-azul'} btn-chico" data-alerta="${x.id}" aria-pressed="${activo}">${activo ? `${icono('check')} Te avisaremos` : 'Avisarme'}</button>
@@ -2106,7 +2106,7 @@ function paginaConsorcio() {
 
 // ------ arranque: solo entra un importador con sesión ------
 if (!cuenta || cuenta.perfil !== 'importador') {
-  location.replace('ingresar.html?perfil=importador');
+  location.replace('../acceso/ingresar.html?perfil=importador');
 } else {
   cargarEstado(cuenta);
   arrancar();

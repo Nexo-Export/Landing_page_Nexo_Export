@@ -1,4 +1,4 @@
-// ------ panel del exportador (usa ../cuentas.js y datos-exportador.js) ------
+// ------ panel del exportador (usa ../compartido/cuentas.js y datos-exportador.js) ------
 const pagina = document.body.dataset.pagina;
 const parametros = new URLSearchParams(location.search);
 const cuenta = cuentaActual();
@@ -1993,7 +1993,7 @@ function paginaPerfil() {
 
 // ------ arranque: solo entra un exportador con sesión ------
 if (!cuenta || cuenta.perfil !== 'exportador') {
-  location.replace('../ingresar.html?perfil=exportador');
+  location.replace('../acceso/ingresar.html?perfil=exportador');
 } else {
   cargarEstado(cuenta);
   // se espera a que carguen también panel-pedidos.js y panel-consorcio.js

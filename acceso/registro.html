@@ -5,15 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Crear cuenta | Nexo Export</title>
-  <link rel="icon" type="image/svg+xml" href="Imagenes/logo_solo.svg">
+  <link rel="icon" type="image/svg+xml" href="../Imagenes/logo_solo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../compartido/style.css">
   <link rel="stylesheet" href="acceso.css">
-  <script src="cuentas.js" defer></script>
+  <script src="../compartido/cuentas.js" defer></script>
   <script src="acceso.js" defer></script>
 </head>
 
@@ -21,17 +21,17 @@
   <main class="acceso">
     <section class="acceso-formulario">
       <div class="acceso-barra">
-        <a href="index.html" class="logo-header" aria-label="Nexo Export, ir al inicio">
-          <img src="Imagenes/Logo_letras_main.png" alt="Nexo Export" class="logo-img" width="168" height="56">
+        <a href="../index.html" class="logo-header" aria-label="Nexo Export, ir al inicio">
+          <img src="../Imagenes/Logo_letras_main.png" alt="Nexo Export" class="logo-img" width="168" height="56">
         </a>
-        <a href="index.html" class="btn btn-vidrio btn-volver">
-          <img src="Imagenes/acceso/volver.svg" alt="" width="15" height="15">
+        <a href="../index.html" class="btn btn-vidrio btn-volver">
+          <img src="../Imagenes/acceso/volver.svg" alt="" width="15" height="15">
           Inicio
         </a>
       </div>
 
       <div class="acceso-tarjeta">
-        <div class="confirmacion" hidden><img src="Imagenes/acceso/check.svg" alt="" width="36" height="36"></div>
+        <div class="confirmacion" hidden><img src="../Imagenes/acceso/check.svg" alt="" width="36" height="36"></div>
         <h1 class="acceso-titulo">Crea tu cuenta</h1>
         <p class="acceso-subtitulo"></p>
         <ol class="pasos">
@@ -46,7 +46,7 @@
             <div class="campo">
               <label class="campo-etiqueta" for="nombre">Nombres y apellidos</label>
               <div class="campo-caja">
-                <img src="Imagenes/acceso/usuario.svg" alt="" width="18" height="18">
+                <img src="../Imagenes/acceso/usuario.svg" alt="" width="18" height="18">
                 <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre completo" data-validar="nombre" aria-describedby="nombre-ayuda">
               </div>
               <p class="campo-ayuda" id="nombre-ayuda" aria-live="polite"></p>
@@ -54,7 +54,7 @@
             <div class="campo">
               <label class="campo-etiqueta" for="empresa">Empresa</label>
               <div class="campo-caja">
-                <img src="Imagenes/acceso/empresa.svg" alt="" width="18" height="18">
+                <img src="../Imagenes/acceso/empresa.svg" alt="" width="18" height="18">
                 <input id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Razón social" data-validar="empresa" aria-describedby="empresa-ayuda">
               </div>
               <p class="campo-ayuda" id="empresa-ayuda" aria-live="polite"></p>
@@ -62,7 +62,7 @@
             <div class="campo">
               <label class="campo-etiqueta" for="pais">País</label>
               <div class="campo-caja">
-                <img src="Imagenes/acceso/tab-globo.svg" alt="" width="18" height="18">
+                <img src="../Imagenes/acceso/tab-globo.svg" alt="" width="18" height="18">
                 <select id="pais" name="pais" autocomplete="country-name" data-validar="pais" aria-describedby="pais-ayuda">
                   <option value="">Selecciona tu país</option>
                   <option>Perú</option>
@@ -93,7 +93,7 @@
             <div class="campo">
               <label class="campo-etiqueta" for="razon">Razón social</label>
               <div class="campo-caja">
-                <img src="Imagenes/acceso/empresa.svg" alt="" width="18" height="18">
+                <img src="../Imagenes/acceso/empresa.svg" alt="" width="18" height="18">
                 <input id="razon" name="empresa" type="text" autocomplete="organization" placeholder="Nombre de tu empresa" data-validar="empresa" aria-describedby="razon-ayuda">
               </div>
               <p class="campo-ayuda" id="razon-ayuda" aria-live="polite"></p>
@@ -101,7 +101,7 @@
             <div class="campo">
               <label class="campo-etiqueta" for="ruc">RUC</label>
               <div class="campo-caja">
-                <img src="Imagenes/acceso/ruc.svg" alt="" width="18" height="18">
+                <img src="../Imagenes/acceso/ruc.svg" alt="" width="18" height="18">
                 <input id="ruc" name="ruc" type="text" inputmode="numeric" maxlength="11" placeholder="11 dígitos" data-validar="ruc" aria-describedby="ruc-ayuda">
               </div>
               <p class="campo-ayuda" id="ruc-ayuda" aria-live="polite">Lo usamos para verificar tu empresa.</p>
@@ -109,7 +109,7 @@
             <div class="campo">
               <label class="campo-etiqueta" for="rubro">Rubro</label>
               <div class="campo-caja">
-                <img src="Imagenes/acceso/rubro.svg" alt="" width="18" height="18">
+                <img src="../Imagenes/acceso/rubro.svg" alt="" width="18" height="18">
                 <input id="rubro" name="rubro" type="text" list="rubros" placeholder="Ej. Agricultura" data-validar="rubro" aria-describedby="rubro-ayuda">
               </div>
               <p class="campo-ayuda" id="rubro-ayuda" aria-live="polite"></p>
@@ -122,7 +122,7 @@
               <option value="Pesca y acuicultura"></option>
             </datalist>
           </div>
-          <button type="submit" class="btn btn-principal btn-completo">Continuar <img src="Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></button>
+          <button type="submit" class="btn btn-principal btn-completo">Continuar <img src="../Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></button>
           <p class="fila-centrada">¿Ya tienes cuenta?
             <a class="enlace" data-perfil-href="ingresar.html" href="ingresar.html">Ingresar</a>
           </p>
@@ -134,7 +134,7 @@
             <div class="campo">
               <label class="campo-etiqueta" for="correo">Correo</label>
               <div class="campo-caja">
-                <img src="Imagenes/acceso/correo.svg" alt="" width="18" height="18">
+                <img src="../Imagenes/acceso/correo.svg" alt="" width="18" height="18">
                 <input id="correo" name="correo" type="email" autocomplete="email" placeholder="tucorreo@empresa.com" data-validar="correo" aria-describedby="correo-ayuda">
               </div>
               <p class="campo-ayuda" id="correo-ayuda" aria-live="polite"></p>
@@ -142,7 +142,7 @@
             <div class="campo">
               <label class="campo-etiqueta" for="celular">Celular</label>
               <div class="campo-caja">
-                <img src="Imagenes/acceso/telefono.svg" alt="" width="18" height="18">
+                <img src="../Imagenes/acceso/telefono.svg" alt="" width="18" height="18">
                 <input id="celular" name="celular" type="tel" autocomplete="tel" placeholder="Número con código de país" data-validar="celular" aria-describedby="celular-ayuda">
               </div>
               <p class="campo-ayuda" id="celular-ayuda" aria-live="polite"></p>
@@ -152,7 +152,7 @@
             <div class="campo">
               <label class="campo-etiqueta" for="nombreContacto">Nombres y apellidos</label>
               <div class="campo-caja">
-                <img src="Imagenes/acceso/usuario.svg" alt="" width="18" height="18">
+                <img src="../Imagenes/acceso/usuario.svg" alt="" width="18" height="18">
                 <input id="nombreContacto" name="nombreContacto" type="text" autocomplete="name" placeholder="Tu nombre completo" data-validar="nombre" aria-describedby="nombreContacto-ayuda">
               </div>
               <p class="campo-ayuda" id="nombreContacto-ayuda" aria-live="polite"></p>
@@ -160,7 +160,7 @@
             <div class="campo">
               <label class="campo-etiqueta" for="contacto">Correo o celular</label>
               <div class="campo-caja">
-                <img src="Imagenes/acceso/correo.svg" alt="" width="18" height="18">
+                <img src="../Imagenes/acceso/correo.svg" alt="" width="18" height="18">
                 <input id="contacto" name="contacto" type="text" autocomplete="username" placeholder="tucorreo@empresa.com" data-validar="identificador" aria-describedby="contacto-ayuda">
               </div>
               <p class="campo-ayuda" id="contacto-ayuda" aria-live="polite"></p>
@@ -169,15 +169,15 @@
           <div class="campo">
             <label class="campo-etiqueta" for="clave">Contraseña</label>
             <div class="campo-caja">
-              <img src="Imagenes/acceso/candado.svg" alt="" width="18" height="18">
+              <img src="../Imagenes/acceso/candado.svg" alt="" width="18" height="18">
               <input id="clave" name="clave" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" data-validar="clave" aria-describedby="clave-ayuda">
-              <button type="button" class="ver-clave" aria-label="Mostrar contraseña" aria-pressed="false"><img src="Imagenes/acceso/ojo.svg" alt="" width="18" height="18"></button>
+              <button type="button" class="ver-clave" aria-label="Mostrar contraseña" aria-pressed="false"><img src="../Imagenes/acceso/ojo.svg" alt="" width="18" height="18"></button>
             </div>
             <p class="campo-ayuda" id="clave-ayuda" aria-live="polite">Combina letras, números y un símbolo.</p>
           </div>
           <div class="fila-botones">
             <button type="button" class="btn btn-vidrio" id="atras">Atrás</button>
-            <button type="submit" class="btn btn-principal btn-completo">Crear cuenta <img src="Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></button>
+            <button type="submit" class="btn btn-principal btn-completo">Crear cuenta <img src="../Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></button>
           </div>
         </form>
         
@@ -194,27 +194,27 @@
           <p class="demo"><b>Modo demostración:</b> todavía no se envían correos. Tu código es <strong></strong></p>
           <p class="mensaje-error" role="alert"></p>
           <button type="button" class="enlace reenviar"></button>
-          <button type="submit" class="btn btn-principal btn-completo">Verificar <img src="Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></button>
+          <button type="submit" class="btn btn-principal btn-completo">Verificar <img src="../Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></button>
           <button type="button" class="btn btn-vidrio btn-completo" id="cambiar-dato">Cambiar mis datos de acceso</button>
         </form>
         
         <!-- cuenta creada -->
         <ul class="pasos-siguientes" data-paso="listo" hidden>
-          <li class="paso-siguiente" data-solo="importador"><img src="Imagenes/iconos/caja.svg" alt="" width="22" height="22"><div><strong>Explora productos</strong><span>Por categoría o consorcio</span></div></li>
-          <li class="paso-siguiente" data-solo="importador"><img src="Imagenes/iconos/chat.svg" alt="" width="22" height="22"><div><strong>Pide una cotización</strong><span>Sin intermediarios</span></div></li>
-          <li class="paso-siguiente" data-solo="importador"><img src="Imagenes/acceso/usuario.svg" alt="" width="22" height="22"><div><strong>Completa tu perfil</strong><span>Genera más confianza</span></div></li>
-          <li class="paso-siguiente" data-solo="exportador"><img src="Imagenes/acceso/panel-escudo.svg" alt="" width="22" height="22"><div><strong>Verificación de empresa</strong><span>En revisión</span></div></li>
-          <li class="paso-siguiente" data-solo="exportador"><img src="Imagenes/iconos/documento.svg" alt="" width="22" height="22"><div><strong>Sube tus documentos</strong><span>Certificados vigentes</span></div></li>
-          <li class="paso-siguiente" data-solo="exportador"><img src="Imagenes/iconos/caja.svg" alt="" width="22" height="22"><div><strong>Registra tu inventario</strong><span>Para recibir solicitudes</span></div></li>
+          <li class="paso-siguiente" data-solo="importador"><img src="../Imagenes/iconos/caja.svg" alt="" width="22" height="22"><div><strong>Explora productos</strong><span>Por categoría o consorcio</span></div></li>
+          <li class="paso-siguiente" data-solo="importador"><img src="../Imagenes/iconos/chat.svg" alt="" width="22" height="22"><div><strong>Pide una cotización</strong><span>Sin intermediarios</span></div></li>
+          <li class="paso-siguiente" data-solo="importador"><img src="../Imagenes/acceso/usuario.svg" alt="" width="22" height="22"><div><strong>Completa tu perfil</strong><span>Genera más confianza</span></div></li>
+          <li class="paso-siguiente" data-solo="exportador"><img src="../Imagenes/acceso/panel-escudo.svg" alt="" width="22" height="22"><div><strong>Verificación de empresa</strong><span>En revisión</span></div></li>
+          <li class="paso-siguiente" data-solo="exportador"><img src="../Imagenes/iconos/documento.svg" alt="" width="22" height="22"><div><strong>Sube tus documentos</strong><span>Certificados vigentes</span></div></li>
+          <li class="paso-siguiente" data-solo="exportador"><img src="../Imagenes/iconos/caja.svg" alt="" width="22" height="22"><div><strong>Registra tu inventario</strong><span>Para recibir solicitudes</span></div></li>
         </ul>
         <div data-paso="listo" hidden>
-          <a class="btn btn-azul btn-completo" data-solo="importador" href="panel.html">Ir a mi panel <img src="Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></a>
-          <a class="btn btn-exportador btn-completo" data-solo="exportador" href="exportador/primeros-pasos.html">Ir a mi panel <img src="Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></a>
+          <a class="btn btn-azul btn-completo" data-solo="importador" href="panel.html">Ir a mi panel <img src="../Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></a>
+          <a class="btn btn-exportador btn-completo" data-solo="exportador" href="../exportador/primeros-pasos.html">Ir a mi panel <img src="../Imagenes/iconos/flecha-boton.svg" alt="" width="16" height="16"></a>
         </div>
       </div>
 
       <div class="acceso-ayuda">
-        <img src="Imagenes/acceso/ayuda.svg" alt="" width="22" height="22">
+        <img src="../Imagenes/acceso/ayuda.svg" alt="" width="22" height="22">
         <p><strong>¿Necesitas ayuda para entrar?</strong>Escríbenos y te acompañamos paso a paso.</p>
         <button type="button" class="enlace" data-aviso="El canal de soporte estará disponible pronto.">Contactar</button>
       </div>
@@ -222,14 +222,14 @@
 
     <!-- panel derecho, el contenido cambia segun el perfil -->
     <aside class="acceso-panel">
-      <img src="Imagenes/acceso/isotipo-azul.png" alt="Isotipo de Nexo Export" class="acceso-isotipo" width="500" height="500">
+      <img src="../Imagenes/acceso/isotipo-azul.png" alt="Isotipo de Nexo Export" class="acceso-isotipo" width="500" height="500">
       <div class="acceso-mensaje vidrio">
         <h2>Conectando productores con el mundo</h2>
         <p>Una sola plataforma para quienes producen y quienes importan.</p>
         <ul>
-          <li><img src="Imagenes/acceso/panel-hoja.svg" alt="" width="17" height="17">Exportadores</li>
-          <li><img src="Imagenes/acceso/panel-globo.svg" alt="" width="17" height="17">Importadores</li>
-          <li><img src="Imagenes/acceso/panel-escudo.svg" alt="" width="17" height="17">Confianza</li>
+          <li><img src="../Imagenes/acceso/panel-hoja.svg" alt="" width="17" height="17">Exportadores</li>
+          <li><img src="../Imagenes/acceso/panel-globo.svg" alt="" width="17" height="17">Importadores</li>
+          <li><img src="../Imagenes/acceso/panel-escudo.svg" alt="" width="17" height="17">Confianza</li>
         </ul>
       </div>
     </aside>

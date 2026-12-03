@@ -28,7 +28,7 @@ function pintarPanel(nombre) {
   $('.acceso-mensaje ul').replaceChildren(...datos.puntos.map(([icono, texto]) => {
     const li = document.createElement('li');
     const img = document.createElement('img');
-    img.src = `Imagenes/${icono}.svg`;
+    img.src = `../Imagenes/${icono}.svg`;
     img.alt = '';
     li.append(img, texto);
     return li;
@@ -276,7 +276,7 @@ function paginaIngresar() {
         return;
       }
       iniciarSesion(cuenta, form.elements.recordar.checked);
-      location.href = perfil === 'exportador' ? 'exportador/inicio.html' : 'panel.html';
+      location.href = perfil === 'exportador' ? '../exportador/inicio.html' : 'panel.html';
     }).then(() => { if (boton.dataset.bloqueado) boton.disabled = true; });
   });
 }
@@ -490,11 +490,11 @@ function paginaPanel() {
   }
   // el importador ya tiene su panel completo
   if (cuenta.perfil === 'importador') {
-    location.replace('inicio.html');
+    location.replace('../importador/inicio.html');
     return;
   }
   if (cuenta.perfil === 'exportador') {
-    location.replace('exportador/inicio.html');
+    location.replace('../exportador/inicio.html');
     return;
   }
   pintarPanel(cuenta.perfil);
@@ -504,7 +504,7 @@ function paginaPanel() {
     `Iniciaste sesión como ${cuenta.perfil} con ${cuenta.correo || cuenta.celular}.`;
   $('#cerrar-sesion').addEventListener('click', () => {
     cerrarSesion();
-    location.href = 'index.html';
+    location.href = '../index.html';
   });
 }
 

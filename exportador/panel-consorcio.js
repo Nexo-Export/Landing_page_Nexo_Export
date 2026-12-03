@@ -28,7 +28,7 @@ function copiarTexto(texto, mensaje) {
   else avisar(`Copia este enlace: ${texto}`);
 }
 
-const enlaceInvitacion = (grupo) => `${location.origin}${location.pathname.replace(/[^/]*$/, '')}../registro.html?perfil=exportador&invita=${encodeURIComponent(grupo)}`;
+const enlaceInvitacion = (grupo) => `${location.origin}${location.pathname.replace(/[^/]*$/, '')}../acceso/registro.html?perfil=exportador&invita=${encodeURIComponent(grupo)}`;
 
 function verReglas(titulo, reglas) {
   abrirInfo(titulo, 'Cada socio las acepta antes de entrar', `<ul class="acuerdos-lista">${reglas.map(([ic, t, d]) => `<li>${icono(ic)}<span><strong>${esc(t)}</strong>${d ? `<small>${esc(d)}</small>` : ''}</span></li>`).join('')}</ul>`);

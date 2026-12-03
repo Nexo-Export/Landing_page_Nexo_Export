@@ -38,7 +38,7 @@ body {
   position: relative;
   margin: 0;
   padding: var(--margen);
-  background: var(--gris-100) url("Imagenes/fondo-cintas.svg") center top / max(100%, 900px) auto repeat-y;
+  background: var(--gris-100) url("../Imagenes/fondo-cintas.svg") center top / max(100%, 900px) auto repeat-y;
   font-family: var(--fuente);
   color: var(--texto);
   overflow-x: hidden;
@@ -796,7 +796,7 @@ summary:focus-visible {
   border-radius: 2rem;
   background:
     linear-gradient(150deg, rgba(3, 47, 52, 0.94), rgba(5, 60, 86, 0.88) 60%, rgba(11, 88, 120, 0.72)),
-    url("Imagenes/Principal_Productor.jpg") center / cover;
+    url("../Imagenes/Principal_Productor.jpg") center / cover;
   text-align: center;
 }
 
