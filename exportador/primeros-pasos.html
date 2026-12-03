@@ -18,6 +18,8 @@
   <script src="../cuentas.js" defer></script>
   <script src="datos-exportador.js" defer></script>
   <script src="panel-exportador.js" defer></script>
+  <script src="panel-pedidos.js" defer></script>
+  <script src="panel-consorcio.js" defer></script>
 </head>
 
 <body class="panel exportador" data-pagina="primeros-pasos">
@@ -34,13 +36,13 @@
         <li><a href="inicio.html" class="panel-nav-link" aria-current="page">Inicio</a></li>
         <li><a href="inventario.html" class="panel-nav-link">Inventario</a></li>
         <li><a href="documentos.html" class="panel-nav-link">Documentos</a></li>
-        <li><a href="#" class="panel-nav-link" data-aviso="Pedidos estará disponible muy pronto.">Pedidos</a></li>
-        <li><a href="#" class="panel-nav-link" data-aviso="Entregas estará disponible muy pronto.">Entregas</a></li>
-        <li><a href="#" class="panel-nav-link" data-aviso="Pagos estará disponible muy pronto.">Pagos</a></li>
+        <li><a href="pedidos.html" class="panel-nav-link">Pedidos</a></li>
+        <li><a href="entregas.html" class="panel-nav-link">Entregas</a></li>
+        <li><a href="pagos.html" class="panel-nav-link">Pagos</a></li>
       </ul>
       <div class="selector-modulo" role="group" aria-label="Módulo">
         <a href="inicio.html" class="selector-opcion" aria-current="true">Producción</a>
-        <a href="#" class="selector-opcion" data-aviso="El módulo Consorcio estará disponible muy pronto.">Consorcio</a>
+        <a href="consorcio.html" class="selector-opcion">Consorcio</a>
       </div>
     </nav>
 
@@ -62,7 +64,7 @@
           <span class="barra"><span class="barra-relleno"></span></span>
           <a class="menu-perfil-item" href="perfil.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"></use></svg><span><strong>Mi perfil</strong><small>Producción, contacto y avisos</small></span></a>
           <a class="menu-perfil-item" href="primeros-pasos.html"><svg class="icono" aria-hidden="true"><use href="#i-requisitos"></use></svg><span><strong>Primeros pasos</strong><small class="menu-pasos">Lo que falta para tu primer pedido</small></span></a>
-          <a class="menu-perfil-item" href="#" data-aviso="Mi consorcio estará disponible muy pronto."><svg class="icono" aria-hidden="true"><use href="#i-personas"></use></svg><span><strong>Mi consorcio</strong><small>Tu grupo de productores</small></span></a>
+          <a class="menu-perfil-item" href="consorcio.html"><svg class="icono" aria-hidden="true"><use href="#i-personas"></use></svg><span><strong>Mi consorcio</strong><small>Tu grupo de productores</small></span></a>
           <button type="button" class="menu-perfil-item" data-abrir-ayuda><svg class="icono" aria-hidden="true"><use href="#i-ayuda"></use></svg><span><strong>Centro de ayuda</strong><small>Guías y soporte</small></span></button>
           <button type="button" class="menu-perfil-item menu-perfil-salir" id="cerrar-sesion"><svg class="icono" aria-hidden="true"><use href="#i-salir"></use></svg><span><strong>Cerrar sesión</strong><small>Salir de esta cuenta</small></span></button>
         </div>
@@ -142,7 +144,7 @@
       <div>
         <h2 class="footer-subtitulo">Programas</h2>
         <ul class="footer-lista">
-          <li><a href="#" data-aviso="El módulo Consorcio estará disponible muy pronto.">Consorcios</a></li>
+          <li><a href="explorar.html">Consorcios</a></li>
           <li><a href="#" data-aviso="Las guías de exportación estarán disponibles pronto.">Guías de exportación</a></li>
         </ul>
       </div>
@@ -255,6 +257,19 @@
     </form>
   </dialog>
 
+  <!-- ventana: detalle genérico (pagos, envíos, reglas) -->
+  <dialog class="dialogo" id="dlg-info" aria-labelledby="info-titulo">
+    <div class="dialogo-cuerpo">
+      <div class="dialogo-cabecera">
+        <svg class="icono dialogo-icono" aria-hidden="true"><use href="#i-documento"></use></svg>
+        <div><h2 id="info-titulo">Detalle</h2><p class="info-sub"></p></div>
+        <button type="button" class="btn-circulo btn-x" data-cerrar aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></button>
+      </div>
+      <div class="info-cuerpo"></div>
+      <div class="dialogo-pie"><div class="botones"><button type="button" class="btn btn-exportador" data-cerrar>Entendido</button></div></div>
+    </div>
+  </dialog>
+
   <!-- ventana: buscar en el panel -->
   <dialog class="dialogo dialogo-buscar" id="dlg-buscar" aria-labelledby="buscar-titulo">
     <div class="dialogo-cuerpo">
@@ -320,6 +335,22 @@
         <details class="ayuda-pregunta" data-tema="consorcios">
           <summary>¿Cuánto debo aportar?</summary>
           <p>Lo que tú confirmes. Te sugerimos una parte según tu capacidad y nunca te comprometemos sin tu respuesta.</p>
+        </details>
+        <details class="ayuda-pregunta" data-tema="consorcios">
+          <summary>¿Cómo respondo un pedido?</summary>
+          <ol><li>Abre el pedido en “Pedidos”.</li><li>Revisa tu parte sugerida y lo que recibirías.</li><li>Confírmala, propone otro volumen o indica que esta vez no participas.</li></ol><p><a class="enlace" href="pedidos.html">Ver mis pedidos</a></p>
+        </details>
+        <details class="ayuda-pregunta" data-tema="entregas">
+          <summary>¿Cómo se calcula mi pago?</summary>
+          <p>Venta de tus toneladas al precio del pedido, menos la comisión del consorcio y tu parte del flete según el espacio que ocupas en el contenedor.</p><p><a class="enlace" href="pagos.html">Ver mis pagos</a></p>
+        </details>
+        <details class="ayuda-pregunta" data-tema="consorcios">
+          <summary>¿Puedo estar en dos consorcios?</summary>
+          <p>Sí, mientras no comprometas la misma fruta dos veces. Descontamos lo ya prometido de tu capacidad libre.</p>
+        </details>
+        <details class="ayuda-pregunta" data-tema="consorcios">
+          <summary>¿Cómo formo mi propio consorcio?</summary>
+          <ol><li>Pon nombre, zona y cuánto aportas.</li><li>Elige reglas simples (te dejamos marcadas las recomendadas).</li><li>Invita productores. Con 3 empresas o más lo activas.</li></ol><p><a class="enlace" href="crear-consorcio.html">Formar mi consorcio</a></p>
         </details>
         <p class="ayuda-vacia" hidden>No encontramos esa duda. Escríbenos y te respondemos.</p>
       </div>

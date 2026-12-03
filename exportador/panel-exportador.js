@@ -7,10 +7,14 @@ const $ = (selector, base = document) => base.querySelector(selector);
 const $$ = (selector, base = document) => [...base.querySelectorAll(selector)];
 const normal = (texto) => String(texto).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 const capitalizar = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
-const PRONTO = (s) => `${s} estará disponible muy pronto.`;
 
 // cada página define qué se vuelve a dibujar cuando cambian los datos
 let refrescar = () => {};
+
+// página -> función; panel-pedidos.js y panel-consorcio.js agregan las suyas
+const PAGINAS = {};
+// tareas de la demostración que se revisan cada 3 s (aprobaciones, respuestas...)
+const REVISIONES = [];
 
 function arrancar() {
   inyectarIconos();
@@ -23,7 +27,7 @@ function arrancar() {
   prepararBuscar();
   prepararSubir();
 
-  ({
+  Object.assign(PAGINAS, {
     inicio: paginaInicio,
     'primeros-pasos': paginaPrimerosPasos,
     inventario: paginaInventario,
@@ -31,13 +35,18 @@ function arrancar() {
     'registrar-lote': paginaRegistrar,
     documentos: paginaDocumentos,
     perfil: paginaPerfil
-  })[pagina]?.();
+  });
+  PAGINAS[pagina]?.();
 
   pintarCabecera();
 
-  // demostración: los documentos enviados se aprueban solos al rato
-  revisarAprobaciones();
-  setInterval(revisarAprobaciones, 3000);
+  // demostración: los documentos enviados se aprueban solos al rato, y el consorcio responde
+  const revisarTodo = () => {
+    revisarAprobaciones();
+    REVISIONES.forEach((revisar) => revisar());
+  };
+  revisarTodo();
+  setInterval(revisarTodo, 3000);
 }
 
 // guarda, vuelve a dibujar la página y actualiza lo común
@@ -108,7 +117,14 @@ const ICONOS = {
   calendario: ['f', 'M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2z M5 9v11h14V9z M7 11h3v3H7z'],
   etiqueta: ['f', 'M3 3h8l10 10-8 8L3 11z M7.5 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z'],
   imagen: ['f', 'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M5 6v11.5l4.5-5 3 3 2.5-2.5 4 4.5V6z M15.5 7.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z'],
-  inicio: ['f', 'M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z']
+  inicio: ['f', 'M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z'],
+  monedas: ['f', 'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3z M4 8.5c1.6 1.3 4.6 2 8 2s6.4-.7 8-2V11c0 1.7-3.6 3-8 3s-8-1.3-8-3z M4 13.5c1.6 1.3 4.6 2 8 2s6.4-.7 8-2V16c0 1.7-3.6 3-8 3s-8-1.3-8-3z'],
+  barco: ['f', 'M11 2h2v3h4v5l3 1-2.5 7.5c-1.7 0-3.2-.7-4.5-1.7-1.3 1-2.8 1.7-4.5 1.7S5.3 17.8 4 16.8l-.5.4L2 11l3-1V5h6z M7 7v2.3l5-1.6 5 1.6V7z M2 20c1.7 0 3.2-.6 4.5-1.6 1.3 1 2.8 1.6 4.5 1.6s3.2-.6 4.5-1.6c1.3 1 2.8 1.6 4.5 1.6v2c-1.6 0-3.2-.5-4.5-1.3-1.3.8-2.9 1.3-4.5 1.3s-3.2-.5-4.5-1.3C5.2 21.5 3.6 22 2 22z'],
+  termometro: ['f', 'M10 2h4v11.3a4.5 4.5 0 1 1-4 0z M11.5 9v5.3a2.5 2.5 0 1 0 1 0V9z'],
+  correo: ['f', 'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M4 7.4V17h16V7.4l-8 5.3z M5.6 7l6.4 4.2L18.4 7z'],
+  enlace: ['l', 'M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3 M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7l1.6-1.6'],
+  grafico: ['f', 'M3 3h2v16h16v2H3z M7 12h3v5H7z M12 7h3v10h-3z M17 10h3v7h-3z'],
+  mapa: ['f', 'M9 3l6 2 6-2v16l-6 2-6-2-6 2V5z M10 5.4v12.2l4 1.3V6.7z']
 };
 
 // los símbolos van dentro de la página para poder usar <use href="#i-...">
@@ -137,7 +153,7 @@ function botonPendiente(p, clase = 'btn-blanco') {
   const extra = `${p.lote ? ` data-lote="${p.lote}"` : ''}${p.documento ? ` data-documento="${p.documento}"` : ''} data-leer="${p.id}"`;
   if (p.subir) return `<button type="button" class="btn ${clase} btn-chico" data-subir="${p.subir}"${extra}>${esc(p.accion)}</button>`;
   if (p.enlace) return `<a class="btn ${clase} btn-chico" href="${p.enlace}"${extra}>${esc(p.accion)}</a>`;
-  return `<button type="button" class="btn ${clase} btn-chico" data-aviso="${PRONTO('La sección Pedidos')}"${extra}>${esc(p.accion)}</button>`;
+  return `<a class="btn ${clase} btn-chico" href="${p.pagina ?? 'pedidos'}.html"${extra}>${esc(p.accion)}</a>`;
 }
 
 function descargarTexto(nombre, texto) {
@@ -204,7 +220,10 @@ const PASOS = [
   },
   {
     id: 'consorcio', titulo: 'Elige cómo exportar', texto: 'Únete a un consorcio o forma el tuyo.', hecho: () => Boolean(estado.consorcio),
-    accion: (clase) => `<button type="button" class="btn ${clase}" data-aviso="${PRONTO('El módulo Consorcio')}">Explorar consorcios ${icono('flecha')}</button>`
+    etiqueta: () => ['Hecho', 'ok'],
+    accion: (clase) => (estado.solicitudes.some((s) => s.estado === 'curso') || estado.formacion?.estado === 'formacion'
+      ? `<a class="btn ${clase}" href="invitaciones.html">Ver mis trámites ${icono('flecha')}</a>`
+      : `<a class="btn ${clase}" href="explorar.html">Explorar consorcios ${icono('flecha')}</a>`)
   }
 ];
 const pasosHechos = () => PASOS.filter((p) => p.hecho()).length;
@@ -500,7 +519,18 @@ const SECCIONES = [
   ['Registrar lote', 'registrar-lote.html', 'mas', 'Nueva cosecha o cosecha estimada'],
   ['Documentos', 'documentos.html', 'escudo', 'Certificados y declaraciones'],
   ['Mi perfil', 'perfil.html', 'usuario', 'Producción, contacto y avisos'],
-  ['Primeros pasos', 'primeros-pasos.html', 'requisitos', 'Lo que falta para tu primer pedido']
+  ['Primeros pasos', 'primeros-pasos.html', 'requisitos', 'Lo que falta para tu primer pedido'],
+  ['Pedidos', 'pedidos.html', 'cotizar', 'Pedidos de importadores por responder'],
+  ['Entregas', 'entregas.html', 'camion', 'Citas en el centro de acopio'],
+  ['Pagos', 'pagos.html', 'monedas', 'Cuánto cobraste y cuánto falta'],
+  ['Lo que ve el importador', 'vista-importador.html', 'ojo', 'Elige qué lotes publicar'],
+  ['Mi consorcio', 'consorcio.html', 'personas', 'Tu grupo y quién aporta qué'],
+  ['Explorar consorcios', 'explorar.html', 'buscar', 'Únete a otro grupo'],
+  ['Formar mi consorcio', 'crear-consorcio.html', 'mas', 'Reúne productores y llenen un contenedor'],
+  ['Invitaciones y solicitudes', 'invitaciones.html', 'correo', 'Lo que está por decidirse'],
+  ['Contenedor compartido', 'contenedor.html', 'caja', 'Cuánto espacio es tuyo y cuánto cuesta'],
+  ['Envíos en consorcio', 'envios.html', 'grafico', 'Gráficos de tus envíos y del grupo'],
+  ['Mensajes', 'mensajes.html', 'chat', 'Conversaciones con tu consorcio']
 ];
 
 function prepararBuscar() {
@@ -511,6 +541,8 @@ function prepararBuscar() {
   const fuentes = () => [
     ...estado.lotes.map((l) => ({ titulo: `Lote ${l.id}`, texto: `${l.producto} · ${l.parcela} · ${peso(l.kg)} · ${estadoLote(l)[0]}`, enlace: `lote.html?id=${encodeURIComponent(l.id)}`, icono: 'caja' })),
     ...estado.documentos.map((d) => ({ titulo: d.nombre, texto: `${d.detalle} · ${estadoDocumento(d)[0]}`, enlace: `documentos.html#doc-${d.id}`, icono: 'escudo' })),
+    ...estado.pedidos.map((p) => ({ titulo: `Pedido ${p.id}`, texto: `${p.importador} · ${peso(p.total)} · tu parte ${peso(p.parte)}`, enlace: `pedido.html?id=${encodeURIComponent(p.id)}`, icono: 'cotizar' })),
+    ...CONSORCIOS.map((c) => ({ titulo: c.nombre, texto: `Consorcio · ${c.lugar} · ${c.empresas} empresas`, enlace: `consorcio-detalle.html?id=${c.id}`, icono: 'personas' })),
     ...SECCIONES.map(([titulo, enlace, ic, texto]) => ({ titulo, texto, enlace, icono: ic }))
   ];
 
@@ -834,7 +866,7 @@ function paginaInicio() {
       </div>
       <div class="hero-acciones">
         ${falta ? `<button type="button" class="btn btn-celeste" data-subir="declaracion" data-lote="${falta.lote}">Adjuntar declaración ${icono('subir')}</button>` : ''}
-        <button type="button" class="btn btn-blanco" data-aviso="${PRONTO('El detalle de entregas')}">Ver detalle de entrega ${icono('flecha')}</button>
+        <a class="btn btn-blanco" href="entregas.html">Ver detalle de entrega ${icono('flecha')}</a>
       </div>`;
   }
 
@@ -846,7 +878,7 @@ function paginaInicio() {
       caja.innerHTML = `
         <h2 id="aporte-titulo">Mi aporte</h2>
         <p class="tenue">Aún no aportas a un pedido. Cuando te unas a un consorcio verás aquí cuánto pones tú y cuánto el resto.</p>
-        <button type="button" class="btn btn-exportador btn-completo" data-aviso="${PRONTO('El módulo Consorcio')}">Explorar consorcios ${icono('flecha')}</button>`;
+        <a class="btn btn-exportador btn-completo" href="${estado.consorcio ? 'consorcio.html' : 'explorar.html'}">${estado.consorcio ? 'Ver mi consorcio' : 'Explorar consorcios'} ${icono('flecha')}</a>`;
       return;
     }
     const lotes = e.lotes.map(lote).filter(Boolean);
@@ -862,7 +894,7 @@ function paginaInicio() {
         ${lotes.map((l, i) => `<li><span class="punto seg-${i % 2}"></span><span><strong>${esc(l.id)}</strong><small>${esc(l.parcela)}</small></span><b>${peso(l.kg)}</b></li>`).join('')}
         <li><span class="punto punto-otros"></span><span><strong>Otras ${estado.consorcio.empresas - 1} empresas</strong><small>${esc(estado.consorcio.nombre)}</small></span><b>${peso(otros)}</b></li>
       </ul>
-      <button type="button" class="btn btn-exportador btn-completo" data-aviso="${PRONTO('Mi consorcio')}">Ver mi consorcio ${icono('flecha')}</button>`;
+      <a class="btn btn-exportador btn-completo" href="consorcio.html">Ver mi consorcio ${icono('flecha')}</a>`;
   }
 
   function pintarIndicadores() {
@@ -960,7 +992,7 @@ function tarjetaLote(l) {
   const destino = l.pedido ? `${estado.consorcio?.nombre ?? 'Consorcio'} · ${l.pedido}` : l.publicado ? 'Visible para tu consorcio' : 'Por asignar';
   const docs = docsLote(l);
   let accion = `<a class="btn btn-blanco btn-completo" href="${enlace}">Ver ficha del lote ${icono('flecha')}</a>`;
-  if (l.estimado) accion = `<button type="button" class="btn btn-celeste btn-completo" data-aviso="${PRONTO('Ofrecer lotes a un pedido')}">Ofrecer a un pedido ${icono('flecha')}</button>`;
+  if (l.estimado) accion = `<a class="btn btn-celeste btn-completo" href="${pedidosPorResponder().length ? 'pedidos.html' : 'vista-importador.html'}">${pedidosPorResponder().length ? 'Ofrecer a un pedido' : 'Mostrar a importadores'} ${icono('flecha')}</a>`;
   else if (l.declaracion.estado === 'pendiente') accion = `<button type="button" class="btn btn-exportador btn-completo" data-subir="declaracion" data-lote="${esc(l.id)}">Adjuntar declaración ${icono('subir')}</button>`;
   return `<article class="lote-tarjeta vidrio">
     <a class="lote-foto-enlace" href="${enlace}" tabindex="-1" aria-hidden="true">${l.fotos[0] ? `<img class="lote-foto" src="${fotoLote(l.fotos[0])}" alt="" width="320" height="150" loading="lazy">` : `<span class="lote-foto lote-sin-foto">${icono('imagen')}</span>`}</a>
@@ -1964,5 +1996,6 @@ if (!cuenta || cuenta.perfil !== 'exportador') {
   location.replace('../ingresar.html?perfil=exportador');
 } else {
   cargarEstado(cuenta);
-  arrancar();
+  // se espera a que carguen también panel-pedidos.js y panel-consorcio.js
+  document.addEventListener('DOMContentLoaded', arrancar);
 }
