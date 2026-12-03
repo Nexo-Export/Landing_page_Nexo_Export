@@ -276,7 +276,7 @@ function paginaIngresar() {
         return;
       }
       iniciarSesion(cuenta, form.elements.recordar.checked);
-      location.href = 'panel.html';
+      location.href = perfil === 'exportador' ? 'exportador/inicio.html' : 'panel.html';
     }).then(() => { if (boton.dataset.bloqueado) boton.disabled = true; });
   });
 }
@@ -414,7 +414,7 @@ function paginaRegistro() {
     const { nombre, ...datos } = registro.datos;
     const cuenta = { id: crearSal(), perfil, ...datos, ...acceso, creada: new Date().toISOString() };
     agregarCuenta(cuenta);
-    if (perfil === 'importador') iniciarSesion(cuenta, false);
+    iniciarSesion(cuenta, false);
 
     sessionStorage.removeItem(BORRADOR);
     registro = {};
@@ -491,6 +491,10 @@ function paginaPanel() {
   // el importador ya tiene su panel completo
   if (cuenta.perfil === 'importador') {
     location.replace('inicio.html');
+    return;
+  }
+  if (cuenta.perfil === 'exportador') {
+    location.replace('exportador/inicio.html');
     return;
   }
   pintarPanel(cuenta.perfil);
