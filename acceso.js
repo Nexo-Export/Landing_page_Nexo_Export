@@ -488,6 +488,11 @@ function paginaPanel() {
     location.replace('acceso.html');
     return;
   }
+  // el importador ya tiene su panel completo
+  if (cuenta.perfil === 'importador') {
+    location.replace('inicio.html');
+    return;
+  }
   pintarPanel(cuenta.perfil);
   const nombre = (cuenta.nombre ?? cuenta.empresa ?? '').split(' ')[0];
   $('.acceso-titulo').textContent = `¡Hola, ${nombre}!`;
