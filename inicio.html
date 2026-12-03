@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Nexo Export</title>
+  <link rel="icon" type="image/svg+xml" href="Imagenes/logo_solo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="acceso.css">
+  <link rel="stylesheet" href="panel.css">
+  <script src="cuentas.js" defer></script>
+  <script src="datos.js" defer></script>
+  <script src="panel.js" defer></script>
+</head>
+
+<body class="panel" data-pagina="inicio">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="panel-header vidrio-interior">
+    <a href="inicio.html" class="logo-header" aria-label="Nexo Export, ir a Inicio">
+      <img src="Imagenes/Logo_letras_main.png" alt="Nexo Export" class="logo-img" width="168" height="56">
+    </a>
+
+    <!-- secciones + cambio de modulo (en movil se despliegan) -->
+    <nav class="panel-nav" id="menu-panel" aria-label="Secciones del importador">
+      <ul class="panel-nav-lista">
+        <li><a href="inicio.html" class="panel-nav-link" aria-current="page">Inicio</a></li>
+        <li><a href="explorar.html" class="panel-nav-link">Explorar</a></li>
+        <li><a href="cotizaciones.html" class="panel-nav-link">Cotizaciones</a></li>
+        <li><a href="envios.html" class="panel-nav-link">Envíos</a></li>
+        <li><a href="favoritos.html" class="panel-nav-link">Favoritos</a></li>
+      </ul>
+      <div class="selector-modulo" role="group" aria-label="Módulo">
+        <a href="inicio.html" class="selector-opcion" aria-current="true">Productos</a>
+        <a href="#" class="selector-opcion" data-aviso="El módulo Consorcios se implementa en la segunda parte.">Consorcios</a>
+      </div>
+    </nav>
+
+    <div class="panel-acciones">
+      <button type="button" class="btn-circulo btn-notificaciones" aria-haspopup="dialog" aria-label="Notificaciones">
+        <svg class="icono" aria-hidden="true"><use href="#i-campana"></use></svg>
+        <span class="insignia" aria-hidden="true" hidden></span>
+      </button>
+
+      <div class="perfil-menu">
+        <button type="button" class="avatar-boton" aria-expanded="false" aria-controls="menu-perfil" aria-label="Abrir menú de perfil">
+          <span class="avatar" data-inicial></span>
+        </button>
+        <div class="menu-perfil vidrio-foto" id="menu-perfil" hidden>
+          <div class="menu-perfil-cabecera">
+            <span class="avatar" data-inicial></span>
+            <div><span class="menu-perfil-nombre"></span><span class="menu-perfil-detalle"></span></div>
+          </div>
+          <span class="barra"><span class="barra-relleno"></span></span>
+          <a class="menu-perfil-item" href="perfil.html"><svg class="icono" aria-hidden="true"><use href="#i-usuario"></use></svg><span><strong>Mi perfil</strong><small>Datos y preferencias</small></span></a>
+          <a class="menu-perfil-item" href="perfil.html#empresa"><svg class="icono" aria-hidden="true"><use href="#i-empresa"></use></svg><span><strong>Mi empresa</strong><small>Razón social y puertos</small></span></a>
+          <a class="menu-perfil-item" href="#" data-aviso="Mi red de consorcios llega con el módulo Consorcios."><svg class="icono" aria-hidden="true"><use href="#i-personas"></use></svg><span><strong>Mi red de consorcios</strong><small>Tus proveedores frecuentes</small></span></a>
+          <button type="button" class="menu-perfil-item" data-abrir-ayuda><svg class="icono" aria-hidden="true"><use href="#i-ayuda"></use></svg><span><strong>Centro de ayuda</strong><small>Guías y soporte</small></span></button>
+          <button type="button" class="menu-perfil-item menu-perfil-salir" id="cerrar-sesion"><svg class="icono" aria-hidden="true"><use href="#i-salir"></use></svg><span><strong>Cerrar sesión</strong><small>Salir de esta cuenta</small></span></button>
+        </div>
+      </div>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú">
+        <span class="nav-toggle-barras"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="barra-contexto">
+    <div class="barra-izq">
+
+      <nav class="ruta" aria-label="Ruta">
+        <ol>
+          <li>Importador</li>
+          <li aria-current="page">Inicio</li>
+        </ol>
+      </nav>
+    </div>
+    <div class="barra-der">
+      <p class="estado-datos"><span class="estado-datos-texto">Datos actualizados</span></p>
+      <button type="button" class="atajo-buscar" aria-keyshortcuts="Control+K"><svg class="icono" aria-hidden="true"><use href="#i-buscar"></use></svg> Buscar <kbd>Ctrl K</kbd></button>
+      <button type="button" class="btn btn-vidrio btn-chico btn-ayuda"><svg class="icono" aria-hidden="true"><use href="#i-ayuda"></use></svg> Ayuda</button>
+    </div>
+  </div>
+
+  <main class="panel-contenido" id="contenido">
+    <section class="saludo" aria-labelledby="saludo-titulo">
+      <div class="saludo-fila">
+        <div class="saludo-persona"><span class="avatar" data-inicial></span><h1 class="saludo-titulo" id="saludo-titulo">¡Hola!</h1></div>
+        <div class="saludo-resumen"><h2>Tu actividad de hoy</h2><p id="resumen-hoy"></p></div>
+        <div class="saludo-guardados">Guardados: <a href="favoritos.html" class="avatares" id="avatares-guardados"></a></div>
+      </div>
+
+      <div class="tablero">
+        <aside class="tablero-resumen" aria-label="Resumen">
+          <label class="selector-envio vidrio">
+            <svg class="icono" aria-hidden="true"><use href="#i-caja"></use></svg>
+            <span class="visualmente-oculto">Envío que quieres ver</span>
+            <select id="envio-elegido"></select>
+          </label>
+          <p class="avance-grande"><span id="avance-numero">0%</span><span id="avance-texto"></span></p>
+          <div class="actividad vidrio-celeste">
+            <div class="actividad-cabecera"><h3>Tu actividad</h3><span class="etiqueta-oscura">Resumen</span></div>
+            <dl id="actividad"></dl>
+          </div>
+          <button type="button" class="btn btn-azul btn-completo" data-cotizar>Iniciar nuevo proceso <svg class="icono" aria-hidden="true"><use href="#i-mas"></use></svg></button>
+        </aside>
+
+        <section aria-labelledby="envios-inicio-titulo">
+          <h2 class="visualmente-oculto" id="envios-inicio-titulo">Envíos en seguimiento</h2>
+          <div id="lista-envios-inicio"></div>
+        </section>
+
+        <aside class="tablero-acciones" aria-labelledby="acciones-titulo">
+          <h2 class="acciones-titulo" id="acciones-titulo"><svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg> Acciones rápidas</h2>
+          <ul class="acciones-lista">
+            <li><button type="button" class="accion vidrio" data-cotizar><svg class="icono" aria-hidden="true"><use href="#i-cotizar"></use></svg><span>Pedir una cotización a un consorcio peruano</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></button></li>
+            <li><a class="accion vidrio" href="favoritos.html#comparador"><svg class="icono" aria-hidden="true"><use href="#i-comparar"></use></svg><span>Comparar consorcios guardados</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a></li>
+            <li><a class="accion vidrio" href="explorar.html?filtro=senasa"><svg class="icono" aria-hidden="true"><use href="#i-escudo"></use></svg><span>Revisar certificados antes de comprar</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a></li>
+          </ul>
+          <div class="voz vidrio-oscuro">
+            <span class="etiqueta-clara">Búsqueda por voz</span>
+            <p class="voz-pregunta">¿Qué producto quieres importar?</p>
+            <div class="voz-ondas" aria-hidden="true"><span style="height:10px"></span><span style="height:18px"></span><span style="height:30px"></span><span style="height:44px"></span><span style="height:26px"></span><span style="height:14px"></span><span style="height:22px"></span><span style="height:38px"></span><span style="height:48px"></span><span style="height:32px"></span><span style="height:16px"></span><span style="height:24px"></span><span style="height:40px"></span><span style="height:28px"></span><span style="height:12px"></span><span style="height:20px"></span><span style="height:34px"></span><span style="height:22px"></span><span style="height:10px"></span><span style="height:16px"></span><span style="height:28px"></span><span style="height:18px"></span><span style="height:8px"></span></div>
+            <button type="button" class="voz-boton" aria-label="Buscar por voz"><svg class="icono" aria-hidden="true"><use href="#i-mic"></use></svg></button>
+            <p class="voz-estado" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bloque" id="cotizaciones-curso" aria-labelledby="cotizaciones-curso-titulo">
+      <div class="bloque-cabecera">
+        <div><h2 class="bloque-titulo" id="cotizaciones-curso-titulo">Cotizaciones en curso</h2><p class="bloque-texto">Sigue cada negociación con tu consorcio</p></div>
+        <a class="btn btn-blanco btn-chico" href="cotizaciones.html">Ver todas <svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
+      </div>
+      <div class="grilla-3" id="cotizaciones-inicio"></div>
+    </section>
+
+    <section class="bloque" id="recomendaciones" aria-labelledby="recomendaciones-titulo">
+      <div class="bloque-cabecera">
+        <div><h2 class="bloque-titulo" id="recomendaciones-titulo">Recomendaciones para ti</h2><p class="bloque-texto">Según tus búsquedas y cotizaciones</p></div>
+        <a class="btn btn-blanco btn-chico" href="explorar.html">Ver todas <svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
+      </div>
+      <div class="grilla-4" id="recomendados"></div>
+    </section>
+
+    <section class="bloque" id="nuevos-consorcios" aria-labelledby="nuevos-consorcios-titulo">
+      <div class="bloque-cabecera">
+        <div><h2 class="bloque-titulo" id="nuevos-consorcios-titulo">Explora nuevos consorcios</h2><p class="bloque-texto">Agrupaciones de MYPEs peruanas listas para exportar</p></div>
+        <a class="btn btn-blanco btn-chico" href="explorar.html#consorcios">Ver todas <svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></a>
+      </div>
+      <div class="grilla-4" id="nuevos"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-superior">
+      <div>
+        <p class="footer-titulo">Empieza a conectar con el mundo</p>
+        <p class="footer-texto">Descarga nuestra app y accede a guías gratuitas.</p>
+      </div>
+      <img src="Imagenes/logo_solo.svg" alt="Isotipo de Nexo Export" class="footer-img" width="72" height="72" loading="lazy">
+    </div>
+    <div class="footer-columnas">
+      <div>
+        <h2 class="footer-subtitulo">Ayuda</h2>
+        <ul class="footer-lista">
+          <li><a href="#" data-abrir-ayuda>Centro de ayuda</a></li>
+          <li><a href="index.html#preguntas">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-subtitulo">Programas</h2>
+        <ul class="footer-lista">
+          <li><a href="explorar.html#consorcios">Consorcios</a></li>
+          <li><a href="#" data-aviso="Las guías de importación estarán disponibles pronto.">Guías de importación</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-subtitulo">Socios</h2>
+        <ul class="footer-lista">
+          <li><a href="index.html#perfiles">Exportadores</a></li>
+          <li><a href="#" data-aviso="La sección de alianzas estará disponible pronto.">Alianzas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-subtitulo">Soporte</h2>
+        <ul class="footer-lista">
+          <li><a href="#" data-abrir-ayuda>Contacto</a></li>
+          <li><a href="#" data-aviso="Los términos y la política de privacidad estarán disponibles pronto.">Términos y privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ventana: nueva cotizacion -->
+  <dialog class="dialogo" id="dlg-cotizar" aria-labelledby="cot-nombre">
+    <form id="form-cotizar" class="dialogo-cuerpo" novalidate data-vista="editar">
+      <div class="dialogo-cabecera">
+        <img class="cot-foto" src="Imagenes/logo_solo.svg" alt="" width="68" height="68">
+        <div><h2 class="cot-nombre" id="cot-nombre">Nueva cotización</h2><p class="cot-dlg-detalle"></p></div>
+        <button type="button" class="btn-circulo btn-x" data-cerrar aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></button>
+      </div>
+      <p class="cot-recuperado" hidden>Recuperamos la solicitud que guardaste.</p>
+
+      <div class="dialogo-cuerpo-interno" data-vista="editar">
+        <div class="campo">
+          <label class="campo-etiqueta" for="cot-producto">Producto</label>
+          <div class="campo-caja">
+            <svg class="icono" aria-hidden="true"><use href="#i-caja"></use></svg>
+            <select id="cot-producto" aria-describedby="cot-producto-ayuda" name="producto"><option value="">Elige un producto</option></select>
+          </div>
+          <p class="campo-ayuda" id="cot-producto-ayuda" aria-live="polite"></p>
+        </div>
+        <div class="campo campo-otro" hidden>
+          <label class="campo-etiqueta" for="cot-otro">¿Qué producto buscas?</label>
+          <div class="campo-caja">
+            <svg class="icono" aria-hidden="true"><use href="#i-hoja"></use></svg>
+            <input id="cot-otro" aria-describedby="cot-otro-ayuda" name="otro" type="text" maxlength="60" placeholder="Ej. Maracuyá orgánica">
+          </div>
+          <p class="campo-ayuda" id="cot-otro-ayuda" aria-live="polite"></p>
+        </div>
+        <div class="volumen">
+          <p class="volumen-pregunta">¿Cuántas toneladas necesitas?</p>
+          <div class="campo">
+            <label class="visualmente-oculto" for="cot-volumen">Cantidad</label>
+            <div class="paso-volumen">
+              <button type="button" class="btn-circulo" data-paso="-1" aria-label="Restar"><svg class="icono" aria-hidden="true"><use href="#i-menos"></use></svg></button>
+              <input id="cot-volumen" name="volumen" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0" aria-describedby="cot-volumen-ayuda">
+              <span class="volumen-unidad">t</span>
+              <button type="button" class="btn-circulo" data-paso="1" aria-label="Sumar"><svg class="icono" aria-hidden="true"><use href="#i-mas"></use></svg></button>
+            </div>
+            <p class="campo-ayuda" id="cot-volumen-ayuda" aria-live="polite"></p>
+          </div>
+          <div class="volumen-libre" hidden>
+            <svg class="icono" aria-hidden="true"><use href="#i-alerta"></use></svg><span class="volumen-libre-texto"></span>
+            <button type="button" class="btn btn-rojo btn-chico usar-libre">Usar</button>
+          </div>
+        </div>
+        <div class="campo">
+          <p class="campo-etiqueta" id="puerto-etiqueta">¿A qué puerto lo enviamos?</p>
+          <div class="puertos" role="radiogroup" aria-labelledby="puerto-etiqueta"></div>
+          <p class="campo-ayuda" aria-live="polite"></p>
+        </div>
+        <div class="campo campo-puerto-otro" hidden>
+          <label class="campo-etiqueta" for="cot-puerto-otro">Puerto de destino</label>
+          <div class="campo-caja">
+            <svg class="icono" aria-hidden="true"><use href="#i-barco"></use></svg>
+            <input id="cot-puerto-otro" aria-describedby="cot-puerto-otro-ayuda" name="puertoOtro" type="text" maxlength="60" placeholder="Ej. Puerto de Valencia, ES">
+          </div>
+          <p class="campo-ayuda" id="cot-puerto-otro-ayuda" aria-live="polite"></p>
+        </div>
+        <div class="campo">
+          <label class="campo-etiqueta" for="cot-notas">Nota para el consorcio (opcional)</label>
+          <div class="campo-caja">
+            <svg class="icono" aria-hidden="true"><use href="#i-chat"></use></svg>
+            <textarea id="cot-notas" aria-describedby="cot-notas-ayuda" name="notas" maxlength="300" rows="2" placeholder="Fecha que necesitas, calibre, empaque…"></textarea>
+          </div>
+          <p class="campo-ayuda" id="cot-notas-ayuda" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="dialogo-cuerpo-interno" data-vista="revisar" hidden>
+        <dl class="cot-revision"></dl>
+        <p class="tenue chico">El consorcio responderá con su propuesta de precio. Podrás negociar antes de aceptar.</p>
+      </div>
+
+      <div class="dialogo-pie" data-vista="editar">
+        <button type="button" class="enlace" id="cot-guardar">Guardar para después</button>
+        <button type="submit" class="btn btn-azul" id="cot-revisar">Revisar pedido <svg class="icono" aria-hidden="true"><use href="#i-flecha"></use></svg></button>
+      </div>
+      <div class="dialogo-pie" data-vista="revisar" hidden>
+        <button type="button" class="btn btn-vidrio" id="cot-editar"><svg class="icono" aria-hidden="true"><use href="#i-volver"></use></svg> Editar</button>
+        <button type="submit" class="btn btn-azul" id="cot-enviar">Enviar solicitud <svg class="icono" aria-hidden="true"><use href="#i-enviar"></use></svg></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ventana: confirmacion generica -->
+  <dialog class="dialogo" id="dlg-confirmar" aria-labelledby="confirmar-titulo">
+    <form method="dialog" class="dialogo-cuerpo">
+      <div class="dialogo-cabecera">
+        <svg class="icono dialogo-icono" aria-hidden="true"><use href="#i-alerta"></use></svg>
+        <div><h2 class="confirmar-titulo" id="confirmar-titulo"></h2><p class="confirmar-texto"></p></div>
+      </div>
+      <div class="dialogo-pie">
+        <div class="botones">
+          <button value="no" class="btn btn-vidrio confirmar-no"></button>
+          <button value="si" class="btn btn-azul confirmar-si"></button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ventana: centro de ayuda -->
+  <dialog class="dialogo" id="dlg-ayuda" aria-labelledby="ayuda-titulo">
+    <div class="dialogo-cuerpo">
+      <div class="dialogo-cabecera">
+        <svg class="icono dialogo-icono" aria-hidden="true"><use href="#i-chat"></use></svg>
+        <div><h2 id="ayuda-titulo">¿En qué te ayudamos?</h2><p>Respuestas rápidas sin salir de tu pantalla.</p></div>
+        <button type="button" class="btn-circulo btn-x" data-cerrar aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></button>
+      </div>
+      <label class="buscador" for="buscar-ayuda">
+        <svg class="icono" aria-hidden="true"><use href="#i-buscar"></use></svg>
+        <span class="visualmente-oculto">Buscar en la ayuda</span>
+        <input id="buscar-ayuda" type="search" placeholder="Escribe tu duda…" autocomplete="off">
+      </label>
+      <div class="ayuda-temas" role="group" aria-label="Temas">
+        <button type="button" class="ayuda-tema" data-tema="cotizar" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="#i-cotizar"></use></svg> Cotizar</button>
+        <button type="button" class="ayuda-tema" data-tema="aduana" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="#i-barco"></use></svg> Aduana</button>
+        <button type="button" class="ayuda-tema" data-tema="consorcios" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="#i-personas"></use></svg> Consorcios</button>
+        <button type="button" class="ayuda-tema" data-tema="documentos" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="#i-documento"></use></svg> Documentos</button>
+      </div>
+      <div class="ayuda-lista">
+        <details class="ayuda-pregunta" data-tema="cotizar">
+          <summary>¿Cómo pido una cotización?</summary>
+          <ol><li>Elige un producto y pulsa “Cotizar”.</li><li>Indica la cantidad y el puerto de destino.</li><li>Revisa el pedido y envíalo al consorcio.</li></ol>
+        </details>
+        <details class="ayuda-pregunta" data-tema="cotizar">
+          <summary>¿Puedo negociar el precio?</summary>
+          <p>Sí. Cuando llegue la propuesta, abre la cotización y usa “Enviar contraoferta”.</p>
+        </details>
+        <details class="ayuda-pregunta" data-tema="aduana">
+          <summary>Mi carga está “observada”. ¿Qué hago?</summary>
+          <ol><li>Abre Envíos y elige tu carga.</li><li>Mira qué documento falta corregir.</li><li>Súbelo en PDF y espera el aviso.</li></ol><p><a class="enlace" href="envios.html">Ir a mis envíos</a></p>
+        </details>
+        <details class="ayuda-pregunta" data-tema="aduana">
+          <summary>¿Cuánto tarda la revisión de un documento?</summary>
+          <p>Normalmente menos de 24 horas. Te avisamos en Notificaciones cuando termine.</p>
+        </details>
+        <details class="ayuda-pregunta" data-tema="consorcios">
+          <summary>¿Qué es un consorcio auditado?</summary>
+          <p>Un grupo de MYPEs con historial de cumplimiento de entregas verificado.</p>
+        </details>
+        <details class="ayuda-pregunta" data-tema="consorcios">
+          <summary>¿Cómo comparo consorcios?</summary>
+          <p>Marca “Comparar” en dos consorcios desde Explorar o Favoritos y revisa el comparador.</p>
+        </details>
+        <details class="ayuda-pregunta" data-tema="documentos">
+          <summary>¿Qué formatos puedo subir?</summary>
+          <p>PDF, JPG o PNG de hasta 10 MB. Una foto nítida y con buena luz evita observaciones.</p>
+        </details>
+        <details class="ayuda-pregunta" data-tema="documentos">
+          <summary>¿Dónde descargo mis documentos?</summary>
+          <p>En Envíos, elige tu carga y usa el botón de descarga junto a cada documento.</p>
+        </details>
+        <p class="ayuda-vacia" hidden>No encontramos esa duda. Escríbenos y te respondemos.</p>
+      </div>
+      <button type="button" class="btn btn-azul btn-completo" data-aviso="El chat con una persona se habilitará cuando el servicio esté conectado."><svg class="icono" aria-hidden="true"><use href="#i-chat"></use></svg> Chatear con una persona</button>
+      <p class="atajos">Ctrl K para buscar · Esc para cerrar</p>
+    </div>
+  </dialog>
+
+  <!-- ventana: notificaciones (panel lateral) -->
+  <dialog class="dialogo dialogo-lateral" id="dlg-notificaciones" aria-labelledby="notif-titulo">
+    <div class="dialogo-cuerpo">
+      <div class="dialogo-cabecera">
+        <div><h2 id="notif-titulo">Notificaciones</h2><p class="notif-resumen"></p></div>
+        <button type="button" class="btn-circulo btn-x" data-cerrar aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"></use></svg></button>
+      </div>
+      <div class="notif-contenido"></div>
+      <button type="button" class="enlace" id="leer-todo">Marcar todo como leído</button>
+    </div>
+  </dialog>
+
+  <div class="aviso vidrio-foto" role="status" aria-live="polite">
+    <span class="aviso-texto"></span>
+    <button type="button" class="aviso-accion" hidden></button>
+  </div>
+</body>
+
+</html>
